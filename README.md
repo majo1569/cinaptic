@@ -24,7 +24,7 @@ Abrí `index.html` con doble clic en el navegador.
 - `pos`: qué parte de la foto se ve cuando se recorta (horizontal y vertical).
 - `link`: dejalo vacío (`''`) si no hay noticia.
 
-El primer logro de la lista sale destacado en grande.
+El primer logro de la lista es el primero de las historias y de la cronología.
 
 ## Mapa del centro
 
@@ -42,7 +42,7 @@ Para sumar a alguien, agregalo a `INV` y poné su clave en el `inv` de sus proye
 
 ## Otros contenidos
 
-En el mismo bloque de script están `LINEAS`, `PROYECTOS` y `GALERIA`, con el mismo formato. Los logros se pueden ver como mosaico, historias, cronología o lista.
+En el mismo bloque de script están `LINEAS`, `PROYECTOS` y `GALERIA`, con el mismo formato. Los logros se ven como historias (por defecto) o como cronología.
 
 ## Publicación
 

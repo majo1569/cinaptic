@@ -391,9 +391,7 @@ dialog.story{background:transparent;box-shadow:none;max-width:none;width:fit-con
 @media (max-width:680px){
   .lienzo .ley{position:static;padding:10px 16px 14px}
   .vistas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-  .vistas button{justify-content:center;border-right:0;border-bottom:2px solid var(--azul)}
-  .vistas button:nth-child(odd){border-right:2px solid var(--azul)}
-  .vistas button:nth-last-child(-n+2){border-bottom:0}
+  .vistas button{justify-content:center}
   .reels{grid-auto-columns:62vw}
   .lrow>button{grid-template-columns:minmax(0,1fr) 34px;row-gap:4px}
   .lrow .a,.lrow .ca{grid-column:1}
@@ -556,10 +554,8 @@ dialog.story{background:transparent;box-shadow:none;max-width:none;width:fit-con
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar logros"></div>
     </div>
     <div class="vistas" id="vistas" role="group" aria-label="Cómo ver los logros"></div>
-    <div class="grilla" id="grilla"></div>
     <div id="vHist" hidden></div>
     <div id="vTiempo" hidden></div>
-    <div id="vLista" hidden></div>
   </div>
 </section>
 
@@ -697,7 +693,7 @@ dialog.story{background:transparent;box-shadow:none;max-width:none;width:fit-con
 <dialog id="dlg" aria-labelledby="dlgTit"></dialog>
 <dialog id="lb" class="lb" aria-label="Foto ampliada"></dialog>
 <dialog id="story" class="story" aria-label="Logros en formato historia"></dialog>
-<div class="flota" id="flota" aria-hidden="true"><img alt=""></div>
+
 
 <script>
 /* =========================================================
@@ -1033,8 +1029,8 @@ const ICON = {
   tiempo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h20"/><circle cx="6" cy="12" r="2.4" fill="currentColor"/><circle cx="13" cy="12" r="2.4" fill="currentColor"/><circle cx="20" cy="12" r="2.4" fill="currentColor"/><path d="M6 9V5M13 15v4M20 9V5"/></svg>',
   lista: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>'
 };
-const VISTAS = [['mosaico', 'Mosaico'], ['historias', 'Historias'], ['tiempo', 'Cronología'], ['lista', 'Lista']];
-let vista = VISTAS.some(([k]) => k === pref.vista) ? pref.vista : 'mosaico';
+const VISTAS = [['historias', 'Historias'], ['tiempo', 'Cronología']];
+let vista = VISTAS.some(([k]) => k === pref.vista) ? pref.vista : 'historias';
 function pintarVistas() {
   $('#vistas').innerHTML = VISTAS.map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${k === vista}">${ICON[k]}${n}</button>`).join('');
 }
@@ -1043,18 +1039,8 @@ const visibles = () => LOGROS.map((g, i) => ({ ...g, i })).filter((g) => filtro 
 const fotoDe = (g, extra = '') => g.foto ? `<img src="${g.foto}" alt="" loading="lazy" style="object-position:${g.pos || '50% 50%'}"${extra}>` : `<span class="patron" style="--c:${CATS[g.cat].c}"><b>${esc(g.marca || '')}</b></span>`;
 function pintarLogros() {
   const vis = visibles();
-  $('#grilla').hidden = vista !== 'mosaico'; $('#vHist').hidden = vista !== 'historias'; $('#vTiempo').hidden = vista !== 'tiempo'; $('#vLista').hidden = vista !== 'lista';
-  if (vista === 'mosaico') {
-    $('#grilla').innerHTML = vis.map((g, k) => {
-      const c = CATS[g.cat];
-      const dest = k === 0 && vis.length > 3 ? ' dest' : '';
-      return `<button type="button" class="logro${dest} reveal" data-i="${g.i}" style="--c:${c.c};--ct:${c.ct}">
-        <span class="foto">${fotoDe(g)}<span class="tag">${c.nombre}</span></span>
-        <span class="cuerpo"><span class="fecha">${esc(g.fecha)}</span><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p><span class="mas">Ver logro ${flecha}</span></span>
-      </button>`;
-    }).join('') + `<div class="nuevo"><b>Próximo logro</b><span>Cada nuevo logro se suma acá con su foto, categoría, fecha y enlace a la noticia.</span></div>`;
-    observar();
-  } else if (vista === 'historias') {
+  $('#vHist').hidden = vista !== 'historias'; $('#vTiempo').hidden = vista !== 'tiempo';
+  if (vista === 'historias') {
     $('#vHist').innerHTML = `<div class="burbujas">${vis.map((g, k) => `<button type="button" class="burbuja" data-h="${k}" style="--c:${CATS[g.cat].c}"><span class="ar"><span>${fotoDe(g)}</span></span><span class="bt">${esc(g.titulo)}</span></button>`).join('')}</div>
       <div class="reels">${vis.map((g, k) => `<button type="button" class="reel" data-h="${k}" style="--c:${CATS[g.cat].c};--ct:${CATS[g.cat].ct}" aria-label="Ver como historia: ${esc(g.titulo)}">${fotoDe(g)}<span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg></span><span class="rt"><span>${CATS[g.cat].nombre}</span><b>${esc(g.titulo)}</b></span></button>`).join('')}</div>
       <p class="hint">Tocá un logro para verlo como historia, igual que en Instagram.</p>`;
@@ -1062,11 +1048,6 @@ function pintarLogros() {
     $('#vTiempo').innerHTML = `<div class="tl-cab"><button type="button" data-tl="-1" aria-label="Ver logros anteriores en la línea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-tl="1" aria-label="Ver logros siguientes en la línea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
       <div class="tl" id="tl"><ol class="pista">${vis.map((g) => { const c = CATS[g.cat]; return `<li class="hito" style="--c:${c.c};--ct:${c.ct}"><span class="fe">${esc(g.fecha)}</span><span class="pt" aria-hidden="true"></span>
         <button type="button" class="tc" data-i="${g.i}"><span class="im">${fotoDe(g)}<span class="tag">${c.nombre}</span></span><span class="tx"><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p></span></button></li>`; }).join('')}</ol></div>`;
-  } else {
-    $('#vLista').innerHTML = `<div class="lst-l">${vis.map((g) => { const c = CATS[g.cat]; return `<div class="lrow" id="lr${g.i}" style="--c:${c.c}">
-      <button type="button" aria-expanded="false" aria-controls="ld${g.i}" data-l="${g.i}"><span class="a">${esc(g.fecha)}</span><span class="ca"><i></i>${c.nombre}</span><span class="ti">${esc(g.titulo)}</span>
-      <span class="fl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></button>
-      <div class="ldet" id="ld${g.i}" hidden>${g.foto ? `<div class="ph">${fotoDe(g)}</div>` : ''}<div class="tx" style="${g.foto ? '' : 'grid-column:1 / -1'}"><p>${esc(g.texto)}</p>${g.link ? `<a class="btn" href="${g.link}" target="_blank" rel="noopener" style="background:var(--azul);color:#fff;align-self:flex-start">Ver noticia ${flecha}</a>` : ''}</div></div></div>`; }).join('')}</div>`;
   }
 }
 $('#filtros').addEventListener('click', (e) => {
@@ -1078,8 +1059,6 @@ $('#logros').addEventListener('click', (e) => {
   const tl = e.target.closest('[data-tl]');
   if (tl) { const t = $('#tl'); t.scrollBy({ left: +tl.dataset.tl * Math.min(t.clientWidth * .8, 640), behavior: reducir ? 'auto' : 'smooth' }); return; }
   const h = e.target.closest('[data-h]'); if (h) { abrirStory(+h.dataset.h, h); return; }
-  const l = e.target.closest('[data-l]');
-  if (l) { const f = l.parentElement, ab = l.getAttribute('aria-expanded') !== 'true'; l.setAttribute('aria-expanded', ab); f.querySelector('.ldet').hidden = !ab; f.classList.toggle('ab', ab); flota.style.opacity = 0; return; }
   const b = e.target.closest('[data-i]'); if (!b) return;
   const g = LOGROS[+b.dataset.i], c = CATS[g.cat];
   const ph = g.foto ? `<img src="${g.foto}" alt="${esc(g.titulo)}" style="object-position:${g.pos || '50% 50%'}">` : `<span class="patron" style="--c:${c.c}"><b>${esc(g.marca || '')}</b></span>`;
@@ -1090,19 +1069,6 @@ $('#logros').addEventListener('click', (e) => {
     ${g.link ? `<a class="btn" href="${g.link}" target="_blank" rel="noopener" style="background:var(--azul);color:#fff;align-self:flex-start;margin-top:8px">Ver noticia ${flecha}</a>` : ''}
   </div></div>`, b);
 });
-// vista previa flotante en la lista (solo con mouse)
-const flota = $('#flota');
-if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reducir) {
-  $('#vLista').addEventListener('pointermove', (e) => {
-    const b = e.target.closest('.lrow>button'); const g = b && LOGROS[+b.dataset.l];
-    if (!g || !g.foto || b.getAttribute('aria-expanded') === 'true') { flota.style.opacity = 0; return; }
-    const img = flota.firstElementChild; if (img.getAttribute('src') !== g.foto) img.src = g.foto;
-    flota.style.transform = `translate(${Math.min(e.clientX + 24, innerWidth - 260)}px, ${e.clientY - 90}px) rotate(-2deg)`;
-    flota.style.opacity = 1;
-  });
-  $('#vLista').addEventListener('pointerleave', () => { flota.style.opacity = 0; });
-}
-
 /* ---------- historias ---------- */
 const story = $('#story'); let stI = 0, stLista = [], stT0 = 0, stPausa = 0, stRaf = 0, stDe = null; const DUR = 6500;
 function abrirStory(k, desde) { stLista = visibles(); stI = k; stDe = desde; story.showModal(); pintarStory(); }
