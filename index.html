@@ -114,6 +114,7 @@ nav.menu a.cta:hover{background:var(--navy)}
 .cifra .n{font-family:var(--f-tit);font-weight:900;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
 .cifra .l{font-family:var(--f-tit);font-size:18px;color:var(--sobre-azul)}
 
+
 /* ---------- logros ---------- */
 .filtros{display:flex;flex-wrap:wrap;gap:8px}
 .filtros button{min-height:44px;padding:0 18px;border:2px solid var(--linea);background:#fff;cursor:pointer;font-family:var(--f-tit);font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s,color .2s}
@@ -266,6 +267,166 @@ dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% 
 .lb .nav{display:flex;gap:10px}
 .lb .nav button{width:48px;height:48px;border:0;background:#fff;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center}
 
+
+/* ---------- mapa del centro ---------- */
+.mapa{background:var(--azul);color:#fff}
+.mapa .ojo{color:var(--celeste)}
+.mapa .h2 em{color:var(--celeste)}
+.mapa .lead{color:var(--sobre-azul)}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) 360px;border:1px solid rgba(255,255,255,.16);background:var(--azul-hondo)}
+.lienzo{position:relative;min-width:0}
+.lienzo svg{width:100%;height:auto;display:block}
+.lienzo .ley{position:absolute;left:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sobre-azul);pointer-events:none}
+.ley span{display:inline-flex;align-items:center;gap:7px}.ley i{display:inline-block}
+.nd{cursor:pointer;transition:opacity .35s}
+.nd:focus{outline:none}
+.nd:focus-visible .o{stroke:#fff;stroke-width:3}
+.nd text{font-family:var(--f-tit);pointer-events:none}
+.nd:hover .o{filter:brightness(1.15)}
+.ed{transition:opacity .35s}
+.sel .nd.off,.sel .ed.off{opacity:.1}
+.sel .ed.on{stroke:#fff;opacity:.9}
+.panel{border-left:1px solid rgba(255,255,255,.16);padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0;max-height:700px;overflow:auto}
+.panel .k{font-family:var(--f-tit);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--sobre-azul)}
+.panel .k i{width:12px;height:12px;background:var(--c)}
+.panel h3{font-size:28px;font-weight:800;color:#fff}
+.panel p{color:var(--sobre-azul);font-size:15px}
+.panel h4{font-family:var(--f-tit);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--celeste);margin-top:6px}
+.panel .lst{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.16)}
+.panel .lst button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:none;color:#fff;cursor:pointer;text-align:left;font-family:var(--f-tit);font-weight:600;font-size:16px}
+.panel .lst button small{font-family:var(--f-txt);font-weight:400;font-size:13px;color:var(--sobre-azul);white-space:nowrap}
+.panel .lst button:hover{color:var(--celeste)}
+.panel .vol{align-self:flex-start;min-height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;font-family:var(--f-tit);font-weight:600}
+.panel .vol:hover{background:#fff;color:var(--azul)}
+.panel .cifr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.16)}
+.panel .cifr div{padding:12px 0;display:flex;flex-direction:column}
+.panel .cifr b{font-family:var(--f-tit);font-weight:900;font-size:40px;line-height:1;color:var(--c,#fff)}
+.panel .cifr span{font-size:13px;color:var(--sobre-azul)}
+
+/* ---------- vistas de logros ---------- */
+.vistas{display:inline-flex;flex-wrap:wrap;gap:0;margin:-12px 0 30px;border:2px solid var(--azul)}
+.vistas button{min-height:46px;padding:0 18px;border:0;border-right:2px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-family:var(--f-tit);font-weight:700;font-size:16px}
+.vistas button:last-child{border-right:0}
+.vistas button svg{width:20px;height:20px}
+.vistas button[aria-pressed="true"]{background:var(--azul);color:#fff}
+.vistas button:hover:not([aria-pressed="true"]){background:var(--hielo)}
+/* historias */
+.burbujas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 18px;scrollbar-width:thin}
+.burbuja{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;cursor:pointer;scroll-snap-align:start;padding:0}
+.burbuja .ar{width:92px;height:92px;border-radius:50%;padding:4px;background:conic-gradient(var(--c) 0 100%);transition:transform .25s}
+.burbuja:hover .ar{transform:scale(1.06)}
+.burbuja .ar span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid #fff;position:relative;background:var(--azul)}
+.burbuja .ar img{width:100%;height:100%;object-fit:cover}
+.burbuja .ar .patron b{font-size:20px;left:0;right:0;bottom:auto;top:50%;transform:translateY(-50%);text-align:center}
+.burbuja .bt{font-family:var(--f-tit);font-weight:600;font-size:13px;line-height:1.15;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,240px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-top:10px}
+.reel{position:relative;aspect-ratio:9/16;border:0;padding:0;cursor:pointer;overflow:hidden;background:var(--azul);text-align:left;scroll-snap-align:start;color:#fff}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.reel:hover img{transform:scale(1.05)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,47,74,0) 35%,rgba(12,47,74,.94) 100%)}
+.reel .rt{position:absolute;left:14px;right:14px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:8px}
+.reel .rt b{font-family:var(--f-tit);font-weight:700;font-size:19px;line-height:1.1}
+.reel .rt span{align-self:flex-start;padding:4px 10px;background:var(--c);color:var(--ct);font-family:var(--f-tit);font-weight:700;font-size:12px}
+.reel .play{position:absolute;top:12px;right:12px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--azul);display:flex;align-items:center;justify-content:center}
+.hint{font-size:14px;color:var(--tinta-suave);margin-top:6px}
+dialog.story{background:transparent;box-shadow:none;max-width:none;width:fit-content;padding:0;overflow:visible;inset:0;margin:auto}
+.st{position:relative;width:min(420px,calc(100vw - 24px));height:min(86vh,calc((100vw - 24px) * 16 / 9),746px);background:var(--azul);color:#fff;overflow:hidden;user-select:none}
+.st .media{position:absolute;inset:0}
+.st .media img{width:100%;height:100%;object-fit:cover}
+.st .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,47,74,.55) 0,rgba(12,47,74,0) 22%,rgba(12,47,74,0) 45%,rgba(12,47,74,.96) 82%)}
+.st .barras{position:absolute;left:10px;right:10px;top:10px;z-index:3;display:flex;gap:4px}
+.st .barras i{flex:1;height:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.st .barras b{display:block;height:100%;width:0;background:#fff}
+.st .sup{position:absolute;left:14px;right:8px;top:22px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.st .sup .cmar{display:flex;align-items:center;gap:10px;font-family:var(--f-tit);font-weight:700;font-size:15px}
+.st .sup .cmar img{width:34px;height:34px;border-radius:50%;background:#fff;padding:4px;object-fit:contain}
+.st .sup button{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.st .txt{position:absolute;left:20px;right:20px;bottom:24px;z-index:4;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.st .txt .chip{pointer-events:none}
+.st .txt h3{font-size:28px;font-weight:800;line-height:1.05;color:#fff}
+.st .txt p{color:#E3ECF4;font-size:15px;line-height:1.45}
+.st .txt a{pointer-events:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#fff;color:var(--azul);text-decoration:none;font-family:var(--f-tit);font-weight:700}
+.st .zona{position:absolute;top:70px;bottom:0;z-index:2;border:0;background:none;cursor:pointer;padding:0}
+.st .zona.ant{left:0;width:32%}.st .zona.sig{right:0;width:68%}
+.st .zona:focus-visible{outline:3px solid var(--naranja);outline-offset:-3px}
+/* línea de tiempo */
+.tl-cab{display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px}
+.tl-cab button{width:46px;height:46px;border:2px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tl-cab button:hover{background:var(--azul);color:#fff}
+.tl{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:16px;scrollbar-width:thin}
+.pista{list-style:none;margin:0;padding:0 0 0 2px;display:flex;gap:22px;position:relative;width:max-content}
+.pista::before{content:"";position:absolute;left:0;right:0;top:46px;height:3px;background:linear-gradient(90deg,var(--celeste),var(--naranja),var(--verde),var(--violeta))}
+.hito{width:min(300px,78vw);flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:22px}
+.hito .fe{height:30px;display:flex;align-items:flex-end;font-family:var(--f-tit);font-style:italic;font-weight:700;font-size:17px;color:var(--azul)}
+.hito .pt{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--c);position:relative;z-index:1;margin-top:-14px}
+.hito .tc{border:1px solid var(--linea);background:#fff;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;margin-top:-10px}
+.hito .tc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(18,67,102,.15)}
+.hito .tc .im{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--azul)}
+.hito .tc .im img{width:100%;height:100%;object-fit:cover}
+.hito .tc .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.hito .tc h3{font-size:19px;font-weight:700;line-height:1.15}
+.hito .tc p{font-size:14px;color:var(--tinta-suave);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* lista */
+.lst-l{border-top:3px solid var(--azul)}
+.lrow{border-bottom:1px solid var(--linea)}
+.lrow>button{width:100%;display:grid;grid-template-columns:150px 140px minmax(0,1fr) 40px;gap:20px;align-items:center;min-height:68px;padding:12px 0;border:0;background:none;cursor:pointer;text-align:left;transition:background .2s,padding .25s}
+.lrow>button:hover{background:var(--hielo);padding-left:12px}
+.lrow .a{font-family:var(--f-tit);font-style:italic;font-weight:600;font-size:15px;color:var(--azul)}
+.lrow .ca{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-tit);font-weight:600;font-size:14px}
+.lrow .ca i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.lrow .ti{font-family:var(--f-tit);font-weight:700;font-size:clamp(18px,1.7vw,22px);line-height:1.15}
+.lrow .fl{justify-self:end;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--azul);transition:transform .3s}
+.lrow.ab .fl{transform:rotate(45deg)}
+.ldet{display:grid;grid-template-columns:150px 140px minmax(0,1fr);gap:20px;padding:2px 0 26px}
+.ldet .ph{grid-column:1 / 3;aspect-ratio:4/3;overflow:hidden;background:var(--azul);position:relative}
+.ldet .ph img{width:100%;height:100%;object-fit:cover}
+.ldet .tx{grid-column:3;display:flex;flex-direction:column;gap:14px;max-width:62ch}
+.ldet .tx p{font-size:17px}
+.flota{position:fixed;left:0;top:0;width:240px;aspect-ratio:4/3;pointer-events:none;z-index:40;opacity:0;transition:opacity .2s;box-shadow:0 18px 40px rgba(18,67,102,.3);overflow:hidden}
+.flota img{width:100%;height:100%;object-fit:cover}
+@media (max-width:980px){
+  .mg{grid-template-columns:minmax(0,1fr)}
+  .panel{border-left:0;border-top:1px solid rgba(255,255,255,.16);max-height:none}
+}
+@media (max-width:680px){
+  .lienzo .ley{position:static;padding:10px 16px 14px}
+  .vistas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .vistas button{justify-content:center;border-right:0;border-bottom:2px solid var(--azul)}
+  .vistas button:nth-child(odd){border-right:2px solid var(--azul)}
+  .vistas button:nth-last-child(-n+2){border-bottom:0}
+  .reels{grid-auto-columns:62vw}
+  .lrow>button{grid-template-columns:minmax(0,1fr) 34px;row-gap:4px}
+  .lrow .a,.lrow .ca{grid-column:1}
+  .lrow .ti{grid-column:1}
+  .lrow .fl{grid-column:2;grid-row:1 / 4}
+  .ldet{grid-template-columns:minmax(0,1fr)}
+  .ldet .ph,.ldet .tx{grid-column:1}
+}
+
+
+/* ---------- sumate + radio ---------- */
+.sumate{position:relative;background:var(--navy);color:#fff;padding-block:clamp(64px,8vw,104px);overflow:hidden}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,72px);align-items:center}
+.stx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:720px}
+.stx .ojo{color:var(--celeste)}
+.stx .h2{color:#fff}
+.stx .h2 em{display:block;color:var(--celeste);font-weight:600}
+.stx p{color:var(--sobre-azul);font-size:18px;max-width:56ch}
+.stx .btn{margin-top:8px}
+.anillo{width:clamp(220px,24vw,320px);height:auto;display:block}
+.anillo g{transform-origin:200px 200px;animation:giro 40s linear infinite}
+.radio{background:var(--hielo);padding-block:36px}
+.rg{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.rg .ondas{flex:none}
+.rtx{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rtx h3{font-size:28px;font-weight:800}
+.rtx p{color:var(--tinta-suave);font-size:15.5px;max-width:60ch}
+@media (max-width:760px){
+  .sg{grid-template-columns:minmax(0,1fr)}
+  .anillo{position:absolute;right:-28px;bottom:-34px;width:168px;z-index:0}
+  .stx{padding-bottom:104px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   nav.menu{display:none}
@@ -321,8 +482,8 @@ dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% 
     <nav class="menu" aria-label="Secciones">
       <a href="#logros" style="--c:#E57325">Logros</a>
       <a href="#lineas" style="--c:#3CBEDF">Investigación</a>
-      <a href="#modelo" style="--c:#5DA537">Qué hacemos</a>
-      <a href="#equipo" style="--c:#703D90">Equipo</a>
+      <a href="#mapa" style="--c:#5DA537">Mapa</a>
+            <a href="#equipo" style="--c:#703D90">Equipo</a>
       <a class="cta" href="#contacto">Contacto</a>
     </nav>
     <button class="hamb" id="abrirMenu" type="button" aria-label="Abrir menú" aria-expanded="false">
@@ -338,6 +499,7 @@ dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% 
   </div>
   <a class="it" href="#logros" style="--c:#E57325"><span></span>Logros</a>
   <a class="it" href="#lineas" style="--c:#3CBEDF"><span></span>Investigación</a>
+  <a class="it" href="#mapa" style="--c:#5DA537"><span></span>Mapa del centro</a>
   <a class="it" href="#modelo" style="--c:#5DA537"><span></span>Qué hacemos</a>
   <a class="it" href="#equipo" style="--c:#703D90"><span></span>Equipo</a>
   <a class="it" href="#contacto" style="--c:#fff"><span></span>Contacto</a>
@@ -393,7 +555,11 @@ dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% 
       </div>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar logros"></div>
     </div>
+    <div class="vistas" id="vistas" role="group" aria-label="Cómo ver los logros"></div>
     <div class="grilla" id="grilla"></div>
+    <div id="vHist" hidden></div>
+    <div id="vTiempo" hidden></div>
+    <div id="vLista" hidden></div>
   </div>
 </section>
 
@@ -411,24 +577,31 @@ dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% 
   </div>
 </section>
 
-<section class="sec modelo" id="modelo" aria-labelledby="tModelo">
+<section class="sec mapa" id="mapa" aria-labelledby="tMapa">
   <div class="wrap">
     <div class="cab reveal">
       <div>
-        <span class="ojo">Cómo trabajamos</span>
-        <h2 class="h2" id="tModelo">Del laboratorio <em>al medio</em></h2>
+        <span class="ojo">Mapa del centro</span>
+        <h2 class="h2" id="tMapa">Quién trabaja <em>con quién</em></h2>
       </div>
-      <p class="lead">Nuestro modelo de acción une la investigación con la sociedad: cada proyecto busca publicar, difundir, transferir y formar.</p>
+      <p class="lead">Cada punto es una línea, un proyecto, un investigador o una becaria. Tocá cualquiera para ver con quién trabaja.</p>
     </div>
-    <div class="pasos reveal">
-      <div class="paso" style="--c:#3CBEDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><h3>Innovación</h3><p>Proponemos nuevas metodologías, prácticas y tecnologías.</p></div>
-      <div class="paso" style="--c:#E57325"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M14 4v6h6M8 14h8M8 18h5"/></svg><h3>Publicaciones</h3><p>Validamos lo que hacemos en revistas y congresos científicos.</p></div>
-      <div class="paso" style="--c:#5DA537"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><h3>Difusión</h3><p>Acercamos la ciencia con eventos, radio y actividades abiertas.</p></div>
-      <div class="paso" style="--c:#FFFFFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg><h3>Transferencia</h3><p>Damos capacitaciones, talleres y mentoring a otras organizaciones.</p></div>
-      <div class="paso" style="--c:#3CBEDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><h3>Formación de RR. HH.</h3><p>Formamos estudiantes, becarios y graduados en investigación.</p></div>
+    <div class="mg">
+      <div class="lienzo">
+        <svg id="grafo" role="group" aria-label="Mapa de líneas, proyectos, investigadores y becarios del CInApTIC"></svg>
+        <div class="ley" aria-hidden="true">
+          <span><i style="width:14px;height:14px;border-radius:50%;background:#fff"></i>Línea</span>
+          <span><i style="width:12px;height:12px;border-radius:50%;border:3px solid #fff"></i>Proyecto</span>
+          <span><i style="width:14px;height:14px;border-radius:50%;background:#C9DCEA"></i>Investigador/a</span>
+          <span><i style="width:8px;height:8px;border-radius:50%;background:#3CBEDF"></i>Becario/a</span>
+        </div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
   </div>
 </section>
+
+
 
 <section class="sec" id="equipo" aria-labelledby="tEquipo">
   <div class="wrap">
@@ -458,22 +631,46 @@ dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% 
   </div>
 </section>
 
-<section class="sec contacto" id="contacto" aria-labelledby="tContacto">
-  <div class="wrap cajas">
-    <div class="caja az">
-      <h2 class="h2" id="tContacto">¿Querés investigar <em>con nosotros?</em></h2>
-      <p>Escribinos por Instagram para conocer las convocatorias de becas para estudiantes y graduados, o para proponer un trabajo en conjunto con tu organización.</p>
-      <a class="btn cel" href="https://www.instagram.com/cinaptic.frre/" target="_blank" rel="noopener" style="align-self:flex-start">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@cinaptic.frre</a>
-      <p style="font-size:15px">Dirección: Dra. Verónica Bollati</p>
+<section class="sec modelo" id="modelo" aria-labelledby="tModelo">
+  <div class="wrap">
+    <div class="cab reveal">
+      <div>
+        <span class="ojo">Cómo trabajamos</span>
+        <h2 class="h2" id="tModelo">Del laboratorio <em>al medio</em></h2>
+      </div>
+      <p class="lead">Nuestro modelo de acción une la investigación con la sociedad: cada proyecto busca publicar, difundir, transferir y formar.</p>
     </div>
-    <div class="caja bl">
-      <div class="ondas" aria-hidden="true"><i style="--c:#3CBEDF;animation-delay:0s;height:100%"></i><i style="--c:#E57325;animation-delay:.15s;height:100%"></i><i style="--c:#5DA537;animation-delay:.3s;height:100%"></i><i style="--c:#703D90;animation-delay:.45s;height:100%"></i><i style="--c:#124366;animation-delay:.6s;height:100%"></i><i style="--c:#3CBEDF;animation-delay:.75s;height:100%"></i></div>
+    <div class="pasos reveal">
+      <div class="paso" style="--c:#3CBEDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><h3>Innovación</h3><p>Proponemos nuevas metodologías, prácticas y tecnologías.</p></div>
+      <div class="paso" style="--c:#E57325"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M14 4v6h6M8 14h8M8 18h5"/></svg><h3>Publicaciones</h3><p>Validamos lo que hacemos en revistas y congresos científicos.</p></div>
+      <div class="paso" style="--c:#5DA537"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><h3>Difusión</h3><p>Acercamos la ciencia con eventos, radio y actividades abiertas.</p></div>
+      <div class="paso" style="--c:#FFFFFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg><h3>Transferencia</h3><p>Damos capacitaciones, talleres y mentoring a otras organizaciones.</p></div>
+      <div class="paso" style="--c:#3CBEDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><h3>Formación de RR. HH.</h3><p>Formamos estudiantes, becarios y graduados en investigación.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sumate" id="contacto" aria-labelledby="tContacto">
+  <div class="wrap sg">
+    <div class="stx">
+      <span class="ojo">Sumate</span>
+      <h2 class="h2" id="tContacto">¿Estudiás en la UTN FRRe? <em>Hay un proyecto para vos.</em></h2>
+      <p>Nuestros becarios y becarias trabajan en investigación real desde los primeros años de la carrera: presentan en congresos, viajan y publican. Escribinos por Instagram y te contamos qué convocatorias están abiertas.</p>
+      <a class="btn cel" href="https://www.instagram.com/cinaptic.frre/" target="_blank" rel="noopener">Escribinos en @cinaptic.frre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg></a>
+    </div>
+    <svg class="anillo" viewBox="0 0 400 400" aria-hidden="true"><g id="anilloS"></g></svg>
+  </div>
+</section>
+
+<section class="radio" aria-labelledby="tRadio">
+  <div class="wrap rg">
+    <div class="ondas" aria-hidden="true"><i style="--c:#3CBEDF;animation-delay:0s;height:100%"></i><i style="--c:#E57325;animation-delay:.15s;height:100%"></i><i style="--c:#5DA537;animation-delay:.3s;height:100%"></i><i style="--c:#703D90;animation-delay:.45s;height:100%"></i><i style="--c:#124366;animation-delay:.6s;height:100%"></i><i style="--c:#3CBEDF;animation-delay:.75s;height:100%"></i></div>
+    <div class="rtx">
       <span class="ojo">Radio y podcast</span>
-      <h3 style="font-size:34px;font-weight:800">Investigando ANDO</h3>
-      <p style="color:var(--tinta-suave)">Nuestro programa en Radio Universidad UTN para contar la ciencia y la tecnología que se hace en la región. También está en Spotify.</p>
-      <a class="btn" href="https://open.spotify.com/show/6vdz9wDRhoB28Wr8jIQ7MU" target="_blank" rel="noopener" style="background:var(--azul);color:#fff;align-self:flex-start">Escuchar en Spotify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg></a>
+      <h3 id="tRadio">Investigando ANDO</h3>
+      <p>Nuestro programa en Radio Universidad UTN para contar la ciencia y la tecnología que se hace en la región. También está en Spotify.</p>
     </div>
+    <a class="btn" href="https://open.spotify.com/show/6vdz9wDRhoB28Wr8jIQ7MU" target="_blank" rel="noopener" style="background:var(--azul);color:#fff">Escuchar en Spotify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg></a>
   </div>
 </section>
 </main>
@@ -499,6 +696,8 @@ dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% 
 
 <dialog id="dlg" aria-labelledby="dlgTit"></dialog>
 <dialog id="lb" class="lb" aria-label="Foto ampliada"></dialog>
+<dialog id="story" class="story" aria-label="Logros en formato historia"></dialog>
+<div class="flota" id="flota" aria-hidden="true"><img alt=""></div>
 
 <script>
 /* =========================================================
@@ -576,6 +775,28 @@ const PROYECTOS = [
   { linea: 'is', titulo: 'Construyendo Futuro', texto: 'Gobernanza de datos con enfoque en igualdad, inclusión e impacto social.', dir: 'Dir. Noelia Pinto · Codir. Claudia Dido (FRVT)', equipo: [] },
   { linea: 'is', titulo: 'Universidades como modelos de sostenibilidad', texto: 'Tecnologías y prácticas para la gestión académica y administrativa con perspectiva sostenible en la UTN (PID interfacultad).', dir: 'Dir. Noelia Pinto · Codir. Liliana Cuenca Pletsch', equipo: ['Investigadoras: G. Kupervaser y D. Aquino'] }
 ];
+
+/* Red del mapa: investigadores/as y becarios/as de cada proyecto (mismo orden que PROYECTOS) */
+const INV = {
+  cleva: 'Mario Cleva', liska: 'Diego Liska', gramajo: 'Sergio Gramajo', scappini: 'Reinaldo Scappini', roa: 'Jorge Roa',
+  montiel: 'Raúl Montiel', flaschka: 'Leandro Flaschka', cortes: 'Carlos Cortés Parra', bolatti: 'Diego Bolatti',
+  acuna: 'César Acuña', tortosa: 'Nicolás Tortosa', pinto: 'Noelia Pinto', tomaselli: 'Gabriela Tomaselli',
+  bollati: 'Verónica Bollati', cuenca: 'Liliana Cuenca Pletsch', minoli: 'Mariano Minoli', caballero: 'I. Caballero (España)',
+  arias: 'M. Arias', gaona: 'Germán Gaona', sandobal: 'Valeria Sandobal Verón', maurel: 'M. del C. Maurel',
+  portillo: 'R. Portillo', ojeda: 'María José Ojeda', dido: 'Claudia Dido (FRVT)', kupervaser: 'Gabriela Kupervaser', aquino: 'Dominga Aquino'
+};
+const RED = [
+  { id: 'alg', corto: 'Semillas de algodón', dir: ['cleva', 'liska'], inv: ['cleva', 'liska'], bec: ['M. N. Castro', 'M. Beneyto', 'L. Acosta'] },
+  { id: 'dim', corto: 'DiMIASA', dir: ['gramajo', 'scappini'], inv: ['gramajo', 'scappini', 'roa', 'montiel', 'flaschka', 'cortes'], rol: { flaschka: 'Doctorando', cortes: 'Doctorando' }, bec: [], becN: 5 },
+  { id: 'cib', corto: 'Ciberseguridad IoT', dir: ['bolatti', 'scappini'], inv: ['bolatti', 'scappini', 'roa', 'montiel'], bec: ['G. Orban', 'T. Duarte', 'C. Zeniquel', 'M. Insaurralde'] },
+  { id: 'est', corto: 'Estimación ágil', dir: ['acuna', 'tortosa'], inv: ['acuna', 'tortosa'], bec: ['F. González', 'Y. Marain', 'C. Diez', 'E. Machuanin'] },
+  { id: 'req', corto: 'Requerimientos', dir: ['pinto', 'tomaselli'], inv: ['pinto', 'tomaselli'], bec: ['D. Martínez', 'J. Zapata', 'J. Bianciotto', 'V. Honnorat', 'M. López Soto'] },
+  { id: 'gob', corto: 'Gobierno del dato', dir: ['bollati', 'cuenca'], inv: ['bollati', 'cuenca', 'minoli', 'caballero', 'arias', 'gaona'], rol: { arias: 'Tesista', gaona: 'Tesista' }, bec: ['A. Ferrazzano', 'C. Aguirre', 'D. Pujalte'] },
+  { id: 'ade', corto: 'ADE', dir: ['bollati', 'sandobal'], inv: ['bollati', 'sandobal', 'arias', 'maurel', 'cuenca', 'portillo', 'ojeda'], bec: ['J. C. Nunin Capra', 'M. E. Machado Benítez'] },
+  { id: 'fut', corto: 'Construyendo Futuro', dir: ['pinto', 'dido'], inv: ['pinto', 'dido'], bec: [] },
+  { id: 'sos', corto: 'Sostenibilidad UTN', dir: ['pinto', 'cuenca'], inv: ['pinto', 'cuenca', 'kupervaser', 'aquino'], bec: [] }
+];
+PROYECTOS.forEach((p, i) => Object.assign(p, RED[i]));
 
 const GALERIA = [
   { src: 'assets/bollati-acuna.jpg', pie: 'Dra. Verónica Bollati, directora del centro y de Ingeniería en Sistemas de Información, junto al Dr. César Acuña, ex director del centro y secretario académico de la UTN FRRe.' },
@@ -671,8 +892,131 @@ $('#proyectos').addEventListener('click', (e) => {
   abrirDlg(`<div class="dlg" style="grid-template-columns:minmax(0,1fr)"><div class="in" style="padding-top:48px;border-top:8px solid ${l.c}">
     <span class="chip" style="--c:${l.c};--ct:${l.ct}">${esc(l.nombre)}</span>
     <h3 id="dlgTit">${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
-    <div class="equipo"><b>${esc(p.dir)}</b>${p.equipo.map((x) => `<span>${esc(x)}</span>`).join('')}</div></div></div>`, b);
+    <div class="equipo"><b>${esc(p.dir)}</b>${p.equipo.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+    <button type="button" class="btn" data-mapa="p:${p.id}" style="background:var(--azul);color:#fff;align-self:flex-start">Ver en el mapa ${flecha}</button></div></div>`, b);
 });
+
+/* ---------- mapa del centro (grafo) ---------- */
+const LM = Object.fromEntries(LINEAS.map((l) => [l.id, l]));
+const gsvg = $('#grafo');
+let nodos = [], aristas = [], gsel = null, gmodo = '', GFS = 1;
+const rolDe = (p, g) => p.dir[0] === g ? 'Dirección' : p.dir[1] === g ? 'Codirección' : (p.rol && p.rol[g]) || 'Investigador/a';
+const iniciales = (n) => n.replace(/\(.*\)/, '').replace(/\b(del?|la|C\.)\b/g, '').split(/[\s.]+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+function construirGrafo() {
+  const m = gsvg.parentElement.clientWidth < 640 ? 'v' : 'h';
+  if (m === gmodo) return; gmodo = m; GFS = m === 'v' ? 1.45 : 1;
+  const W = m === 'v' ? 600 : 1000, H = m === 'v' ? 1240 : 720;
+  gsvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  // centro x, centro y, radio de proyectos, radio de investigadores, ángulo inicial
+  const G = m === 'v'
+    ? { is: [300, 300, 160, 252, -90], com: [300, 800, 112, 190, 0], si: [300, 1110, 100, 175, 180] }
+    : { is: [300, 360, 135, 245, -90], com: [770, 210, 100, 172, 180], si: [770, 545, 90, 160, 180] };
+  nodos = []; aristas = [];
+  const pt = (h, r, a) => [h[0] + r * Math.cos(a * Math.PI / 180), h[1] + r * Math.sin(a * Math.PI / 180)];
+  const ang = {};
+  LINEAS.forEach((L) => {
+    const h = G[L.id]; nodos.push({ id: 'l:' + L.id, tipo: 'l', label: L.nombre, c: L.c, x: h[0], y: h[1], r: 30 });
+    const ps = PROYECTOS.filter((p) => p.linea === L.id);
+    ps.forEach((p, i) => {
+      const a = h[4] + i * 360 / ps.length; ang[p.id] = a;
+      const [x, y] = pt(h, h[2], a);
+      nodos.push({ id: 'p:' + p.id, tipo: 'p', ref: p, label: p.corto, c: L.c, x, y, r: 13, a });
+      aristas.push(['l:' + L.id, 'p:' + p.id]);
+      // becarios/as: abanico del lado del centro
+      const nb = p.bec.length || p.becN || 0;
+      for (let b = 0; b < nb; b++) {
+        const off = (b - (nb - 1) / 2) * 26;
+        const ab = a + 180 + off;
+        const bx = x + 32 * Math.cos(ab * Math.PI / 180), by = y + 32 * Math.sin(ab * Math.PI / 180);
+        const nom = p.bec[b] || '';
+        nodos.push({ id: `b:${p.id}:${b}`, tipo: 'b', ref: p, label: nom, c: L.c, x: bx, y: by, r: 4.5 });
+        aristas.push(['p:' + p.id, `b:${p.id}:${b}`]);
+      }
+    });
+  });
+  const usados = {};
+  Object.keys(INV).forEach((g) => {
+    const ps = PROYECTOS.filter((p) => p.inv.includes(g)); if (!ps.length) return;
+    const k = ps[0].linea, h = G[k];
+    let sx = 0, sy = 0; ps.forEach((p) => { sx += Math.cos(ang[p.id] * Math.PI / 180); sy += Math.sin(ang[p.id] * Math.PI / 180); });
+    let a = Math.atan2(sy, sx) * 180 / Math.PI;
+    const lista = (usados[k] = usados[k] || []); const paso = 360 / (2 * Math.PI * h[3] / 32);
+    let n = 0; const a0 = a;
+    while (lista.some((b) => Math.abs(((a - b + 540) % 360) - 180) < paso) && n < 60) { n++; a = a0 + paso * Math.ceil(n / 2) * (n % 2 ? 1 : -1); }
+    lista.push(a);
+    const [x, y] = pt(h, h[3], a);
+    nodos.push({ id: 'g:' + g, tipo: 'g', label: INV[g], ini: iniciales(INV[g]), x, y, r: 9, a });
+    ps.forEach((p) => aristas.push(['p:' + p.id, 'g:' + g]));
+  });
+  dibujarGrafo();
+  marcarNodo(gsel);
+}
+function dibujarGrafo() {
+  const idx = {}; nodos.forEach((n, i) => { idx[n.id] = n; });
+  let e = '', nn = '';
+  aristas.forEach(([a, b]) => {
+    const A = idx[a], B = idx[b];
+    const col = A.tipo === 'l' ? A.c : B.tipo === 'b' ? A.c : 'rgba(201,220,234,.32)';
+    e += `<line class="ed" data-a="${a}" data-b="${b}" x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}" stroke="${col}" stroke-width="${A.tipo === 'l' ? 2.5 : 1.2}" opacity="${B.tipo === 'b' ? .6 : 1}"></line>`;
+  });
+  const halo = 'paint-order="stroke" stroke="#0C2F4A" stroke-width="5"';
+  nodos.forEach((n) => {
+    const lab = n.tipo === 'l' ? 'Línea ' + n.label : n.tipo === 'p' ? 'Proyecto ' + n.label : n.tipo === 'g' ? 'Investigador/a ' + n.label : 'Becario/a ' + (n.label || 'de ' + n.ref.corto);
+    let h = '';
+    if (n.tipo === 'l') h = `<circle r="${n.r + 11}" fill="${n.c}" opacity=".2"></circle><circle class="o" r="${n.r}" fill="${n.c}"></circle><text y="${n.r + 30 * GFS}" text-anchor="middle" fill="#fff" font-size="${19 * GFS}" font-weight="800" ${halo}>${esc(n.label)}</text>`;
+    else if (n.tipo === 'p') { const sa = Math.sin(n.a * Math.PI / 180); h = `<circle r="22" fill="transparent"></circle><circle class="o" r="${n.r}" fill="#0C2F4A" stroke="${n.c}" stroke-width="4"></circle><text y="${sa > .3 ? n.r + 20 * GFS : -n.r - 10}" text-anchor="middle" fill="#fff" font-size="${15 * GFS}" font-weight="700" ${halo}>${esc(n.label)}</text>`; }
+    else if (n.tipo === 'g') h = `<circle r="18" fill="transparent"></circle><circle class="o" r="${n.r + 4}" fill="#C9DCEA"></circle><text y="${3.6 * GFS}" text-anchor="middle" fill="#0C2F4A" font-size="${10 * GFS}" font-weight="800">${esc(n.ini)}</text><text class="nm" y="${n.r + 22 * GFS}" text-anchor="middle" fill="#fff" font-size="${13 * GFS}" font-weight="600" opacity="0" ${halo}>${esc(n.label)}</text>`;
+    else h = `<circle r="11" fill="transparent"></circle><circle class="o" r="${n.r}" fill="${n.c}"></circle>`;
+    nn += `<g class="nd" tabindex="0" role="button" aria-label="${esc(lab)}" data-id="${n.id}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})">${h}</g>`;
+  });
+  gsvg.innerHTML = `<g>${e}</g><g>${nn}</g>`;
+}
+function vecinos(id) { const v = new Set([id]); aristas.forEach(([a, b]) => { if (a === id) v.add(b); if (b === id) v.add(a); }); if (id && id.startsWith('b:')) { const p = id.split(':')[1]; v.add('p:' + p); } return v; }
+function marcarNodo(id) {
+  const v = id ? vecinos(id) : null;
+  gsvg.classList.toggle('sel', !!id);
+  gsvg.querySelectorAll('.nd').forEach((g) => { const on = !id || v.has(g.dataset.id); g.classList.toggle('off', !on); const nm = g.querySelector('.nm'); if (nm) nm.setAttribute('opacity', id && on && g.dataset.id !== id ? '1' : (id === g.dataset.id ? '1' : '0')); });
+  gsvg.querySelectorAll('.ed').forEach((l) => { const on = id && (l.dataset.a === id || l.dataset.b === id); l.classList.toggle('on', !!on); l.classList.toggle('off', !!id && !on); });
+}
+function elegirNodo(id) {
+  gsel = id || null; marcarNodo(gsel);
+  const P = $('#panel'), volver = '<button type="button" class="vol" data-id="">Ver todo el mapa</button>';
+  const nInv = Object.keys(INV).length, nBec = PROYECTOS.reduce((a, p) => a + (p.bec.length || p.becN || 0), 0);
+  if (!gsel) {
+    P.innerHTML = `<span class="k">Cómo leer el mapa</span><h3>Un centro, muchas conexiones</h3>
+      <p>Alrededor de cada proyecto están sus becarios y becarias; más afuera, quienes lo dirigen e investigan. Cuando un investigador toca varios proyectos, se ve enseguida.</p>
+      <div class="cifr"><div style="--c:#3CBEDF"><b>${PROYECTOS.length}</b><span>proyectos</span></div><div style="--c:#E57325"><b>3</b><span>líneas</span></div><div><b>${nInv}</b><span>investigadores/as</span></div><div style="--c:#5DA537"><b>${nBec}</b><span>becarios/as</span></div></div>
+      <div class="lst">${LINEAS.map((L) => `<button type="button" data-id="l:${L.id}"><span style="display:flex;align-items:center;gap:10px"><i style="width:12px;height:12px;background:${L.c};display:inline-block"></i>${L.nombre}</span><small>${PROYECTOS.filter((p) => p.linea === L.id).length} proyectos</small></button>`).join('')}</div>`;
+    return;
+  }
+  const [t, k, b] = gsel.split(':');
+  if (t === 'l') {
+    const L = LM[k];
+    P.innerHTML = `<span class="k" style="--c:${L.c}"><i></i>Línea de investigación</span><h3>${L.nombre}</h3><p>${esc(L.desc)}</p>
+      <div class="lst">${PROYECTOS.filter((p) => p.linea === k).map((p) => `<button type="button" data-id="p:${p.id}">${esc(p.titulo)}<span aria-hidden="true">→</span></button>`).join('')}</div>${volver}`;
+  } else if (t === 'p' || t === 'b') {
+    const p = PROYECTOS.find((x) => x.id === k), L = LM[p.linea];
+    const becTxt = p.bec.length ? '' : p.becN ? `<p>${p.becN} becarios/as.</p>` : '';
+    const quien = t === 'b' ? `<span class="k">Becario/a</span><h3>${esc(p.bec[+b] || 'Becario/a')}</h3><p>Trabaja en ${esc(p.titulo)}.</p><h4>Su proyecto</h4>` : '';
+    P.innerHTML = quien + `<span class="k" style="--c:${L.c}"><i></i>${L.nombre}</span><h3 style="${t === 'b' ? 'font-size:22px' : ''}">${esc(p.titulo)}</h3>${t === 'p' ? `<p>${esc(p.texto)}</p>` : ''}
+      <h4>Investigadores/as</h4><div class="lst">${p.inv.map((g) => `<button type="button" data-id="g:${g}">${esc(INV[g])}<small>${rolDe(p, g)}</small></button>`).join('')}</div>
+      ${p.bec.length ? `<h4>Becarios/as</h4><div class="lst">${p.bec.map((n, i) => `<button type="button" data-id="b:${p.id}:${i}">${esc(n)}<small>Becario/a</small></button>`).join('')}</div>` : becTxt}${volver}`;
+  } else {
+    const ps = PROYECTOS.filter((p) => p.inv.includes(k));
+    P.innerHTML = `<span class="k">Investigador/a</span><h3>${esc(INV[k])}</h3><p>Participa en ${ps.length === 1 ? 'un proyecto' : ps.length + ' proyectos'}.</p>
+      <div class="lst">${ps.map((p) => `<button type="button" data-id="p:${p.id}">${esc(p.corto)}<small>${rolDe(p, k)}</small></button>`).join('')}</div>${volver}`;
+  }
+}
+gsvg.addEventListener('click', (e) => { const g = e.target.closest('.nd'); elegirNodo(g ? g.dataset.id : null); });
+gsvg.addEventListener('keydown', (e) => { const g = e.target.closest('.nd'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); elegirNodo(g.dataset.id); } if (e.key === 'Escape') elegirNodo(null); });
+$('#panel').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) elegirNodo(b.dataset.id || null); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-mapa]'); if (!b) return;
+  if (dlg.open) dlg.close();
+  elegirNodo(b.dataset.mapa); $('#mapa').scrollIntoView({ behavior: reducir ? 'auto' : 'smooth' });
+});
+let rtG; addEventListener('resize', () => { clearTimeout(rtG); rtG = setTimeout(construirGrafo, 150); });
+
 
 /* ---------- logros ---------- */
 let filtro = pref.filtro || 'todos';
@@ -683,28 +1027,60 @@ function pintarFiltros() {
     return `<button type="button" data-f="${k}" aria-pressed="${k === filtro}" style="--c:${v.c}">${v.c ? '<i></i>' : ''}${v.nombre} <span class="cnt">${n}</span></button>`;
   }).join('');
 }
+const ICON = {
+  mosaico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="11" height="11"/><rect x="17" y="3" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="3" y="17" width="4" height="4"/><rect x="10" y="17" width="11" height="4"/></svg>',
+  historias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="1"/><path d="M3 5v14M21 5v14"/></svg>',
+  tiempo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h20"/><circle cx="6" cy="12" r="2.4" fill="currentColor"/><circle cx="13" cy="12" r="2.4" fill="currentColor"/><circle cx="20" cy="12" r="2.4" fill="currentColor"/><path d="M6 9V5M13 15v4M20 9V5"/></svg>',
+  lista: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>'
+};
+const VISTAS = [['mosaico', 'Mosaico'], ['historias', 'Historias'], ['tiempo', 'Cronología'], ['lista', 'Lista']];
+let vista = VISTAS.some(([k]) => k === pref.vista) ? pref.vista : 'mosaico';
+function pintarVistas() {
+  $('#vistas').innerHTML = VISTAS.map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${k === vista}">${ICON[k]}${n}</button>`).join('');
+}
+$('#vistas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; vista = b.dataset.v; guardar('vista', vista); pintarVistas(); pintarLogros(); });
+const visibles = () => LOGROS.map((g, i) => ({ ...g, i })).filter((g) => filtro === 'todos' || g.cat === filtro);
+const fotoDe = (g, extra = '') => g.foto ? `<img src="${g.foto}" alt="" loading="lazy" style="object-position:${g.pos || '50% 50%'}"${extra}>` : `<span class="patron" style="--c:${CATS[g.cat].c}"><b>${esc(g.marca || '')}</b></span>`;
 function pintarLogros() {
-  const vis = LOGROS.map((g, i) => ({ ...g, i })).filter((g) => filtro === 'todos' || g.cat === filtro);
-  $('#grilla').innerHTML = vis.map((g, k) => {
-    const c = CATS[g.cat];
-    const dest = k === 0 && vis.length > 3 ? ' dest' : '';
-    const foto = g.foto
-      ? `<img src="${g.foto}" alt="" loading="lazy" style="object-position:${g.pos || '50% 50%'}">`
-      : `<span class="patron" style="--c:${c.c}"><b>${esc(g.marca || '')}</b></span>`;
-    return `<button type="button" class="logro${dest} reveal" data-i="${g.i}" style="--c:${c.c};--ct:${c.ct}">
-      <span class="foto">${foto}<span class="tag">${c.nombre}</span></span>
-      <span class="cuerpo"><span class="fecha">${esc(g.fecha)}</span><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p><span class="mas">Ver logro ${flecha}</span></span>
-    </button>`;
-  }).join('') + `<div class="nuevo"><b>Próximo logro</b><span>Cada nuevo logro se suma acá con su foto, categoría, fecha y enlace a la noticia.</span></div>`;
-  observar();
+  const vis = visibles();
+  $('#grilla').hidden = vista !== 'mosaico'; $('#vHist').hidden = vista !== 'historias'; $('#vTiempo').hidden = vista !== 'tiempo'; $('#vLista').hidden = vista !== 'lista';
+  if (vista === 'mosaico') {
+    $('#grilla').innerHTML = vis.map((g, k) => {
+      const c = CATS[g.cat];
+      const dest = k === 0 && vis.length > 3 ? ' dest' : '';
+      return `<button type="button" class="logro${dest} reveal" data-i="${g.i}" style="--c:${c.c};--ct:${c.ct}">
+        <span class="foto">${fotoDe(g)}<span class="tag">${c.nombre}</span></span>
+        <span class="cuerpo"><span class="fecha">${esc(g.fecha)}</span><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p><span class="mas">Ver logro ${flecha}</span></span>
+      </button>`;
+    }).join('') + `<div class="nuevo"><b>Próximo logro</b><span>Cada nuevo logro se suma acá con su foto, categoría, fecha y enlace a la noticia.</span></div>`;
+    observar();
+  } else if (vista === 'historias') {
+    $('#vHist').innerHTML = `<div class="burbujas">${vis.map((g, k) => `<button type="button" class="burbuja" data-h="${k}" style="--c:${CATS[g.cat].c}"><span class="ar"><span>${fotoDe(g)}</span></span><span class="bt">${esc(g.titulo)}</span></button>`).join('')}</div>
+      <div class="reels">${vis.map((g, k) => `<button type="button" class="reel" data-h="${k}" style="--c:${CATS[g.cat].c};--ct:${CATS[g.cat].ct}" aria-label="Ver como historia: ${esc(g.titulo)}">${fotoDe(g)}<span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg></span><span class="rt"><span>${CATS[g.cat].nombre}</span><b>${esc(g.titulo)}</b></span></button>`).join('')}</div>
+      <p class="hint">Tocá un logro para verlo como historia, igual que en Instagram.</p>`;
+  } else if (vista === 'tiempo') {
+    $('#vTiempo').innerHTML = `<div class="tl-cab"><button type="button" data-tl="-1" aria-label="Ver logros anteriores en la línea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-tl="1" aria-label="Ver logros siguientes en la línea"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="tl" id="tl"><ol class="pista">${vis.map((g) => { const c = CATS[g.cat]; return `<li class="hito" style="--c:${c.c};--ct:${c.ct}"><span class="fe">${esc(g.fecha)}</span><span class="pt" aria-hidden="true"></span>
+        <button type="button" class="tc" data-i="${g.i}"><span class="im">${fotoDe(g)}<span class="tag">${c.nombre}</span></span><span class="tx"><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p></span></button></li>`; }).join('')}</ol></div>`;
+  } else {
+    $('#vLista').innerHTML = `<div class="lst-l">${vis.map((g) => { const c = CATS[g.cat]; return `<div class="lrow" id="lr${g.i}" style="--c:${c.c}">
+      <button type="button" aria-expanded="false" aria-controls="ld${g.i}" data-l="${g.i}"><span class="a">${esc(g.fecha)}</span><span class="ca"><i></i>${c.nombre}</span><span class="ti">${esc(g.titulo)}</span>
+      <span class="fl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></button>
+      <div class="ldet" id="ld${g.i}" hidden>${g.foto ? `<div class="ph">${fotoDe(g)}</div>` : ''}<div class="tx" style="${g.foto ? '' : 'grid-column:1 / -1'}"><p>${esc(g.texto)}</p>${g.link ? `<a class="btn" href="${g.link}" target="_blank" rel="noopener" style="background:var(--azul);color:#fff;align-self:flex-start">Ver noticia ${flecha}</a>` : ''}</div></div></div>`; }).join('')}</div>`;
+  }
 }
 $('#filtros').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   filtro = b.dataset.f; guardar('filtro', filtro);
   pintarFiltros(); pintarLogros();
 });
-$('#grilla').addEventListener('click', (e) => {
-  const b = e.target.closest('.logro'); if (!b) return;
+$('#logros').addEventListener('click', (e) => {
+  const tl = e.target.closest('[data-tl]');
+  if (tl) { const t = $('#tl'); t.scrollBy({ left: +tl.dataset.tl * Math.min(t.clientWidth * .8, 640), behavior: reducir ? 'auto' : 'smooth' }); return; }
+  const h = e.target.closest('[data-h]'); if (h) { abrirStory(+h.dataset.h, h); return; }
+  const l = e.target.closest('[data-l]');
+  if (l) { const f = l.parentElement, ab = l.getAttribute('aria-expanded') !== 'true'; l.setAttribute('aria-expanded', ab); f.querySelector('.ldet').hidden = !ab; f.classList.toggle('ab', ab); flota.style.opacity = 0; return; }
+  const b = e.target.closest('[data-i]'); if (!b) return;
   const g = LOGROS[+b.dataset.i], c = CATS[g.cat];
   const ph = g.foto ? `<img src="${g.foto}" alt="${esc(g.titulo)}" style="object-position:${g.pos || '50% 50%'}">` : `<span class="patron" style="--c:${c.c}"><b>${esc(g.marca || '')}</b></span>`;
   abrirDlg(`<div class="dlg"><div class="ph">${ph}</div><div class="in">
@@ -714,6 +1090,59 @@ $('#grilla').addEventListener('click', (e) => {
     ${g.link ? `<a class="btn" href="${g.link}" target="_blank" rel="noopener" style="background:var(--azul);color:#fff;align-self:flex-start;margin-top:8px">Ver noticia ${flecha}</a>` : ''}
   </div></div>`, b);
 });
+// vista previa flotante en la lista (solo con mouse)
+const flota = $('#flota');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reducir) {
+  $('#vLista').addEventListener('pointermove', (e) => {
+    const b = e.target.closest('.lrow>button'); const g = b && LOGROS[+b.dataset.l];
+    if (!g || !g.foto || b.getAttribute('aria-expanded') === 'true') { flota.style.opacity = 0; return; }
+    const img = flota.firstElementChild; if (img.getAttribute('src') !== g.foto) img.src = g.foto;
+    flota.style.transform = `translate(${Math.min(e.clientX + 24, innerWidth - 260)}px, ${e.clientY - 90}px) rotate(-2deg)`;
+    flota.style.opacity = 1;
+  });
+  $('#vLista').addEventListener('pointerleave', () => { flota.style.opacity = 0; });
+}
+
+/* ---------- historias ---------- */
+const story = $('#story'); let stI = 0, stLista = [], stT0 = 0, stPausa = 0, stRaf = 0, stDe = null; const DUR = 6500;
+function abrirStory(k, desde) { stLista = visibles(); stI = k; stDe = desde; story.showModal(); pintarStory(); }
+function pintarStory() {
+  const g = stLista[stI], c = CATS[g.cat];
+  story.innerHTML = `<div class="st">
+    <div class="barras">${stLista.map((_, k) => `<i><b style="width:${k < stI ? 100 : 0}%"></b></i>`).join('')}</div>
+    <div class="sup"><span class="cmar"><img src="assets/cinaptic-simple.png" alt="">cinaptic.frre · <span style="font-weight:500;opacity:.85">${esc(g.fecha)}</span></span>
+      <button type="button" data-st="x" aria-label="Cerrar historias">${cruz}</button></div>
+    <div class="media">${fotoDe(g)}</div>
+    <button type="button" class="zona ant" data-st="-1" aria-label="Logro anterior"></button>
+    <button type="button" class="zona sig" data-st="1" aria-label="Logro siguiente"></button>
+    <div class="txt"><span class="chip" style="--c:${c.c};--ct:${c.ct}">${c.nombre}</span><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p>
+      ${g.link ? `<a href="${g.link}" target="_blank" rel="noopener">Ver noticia ${flecha}</a>` : ''}</div></div>`;
+  stT0 = performance.now(); stPausa = 0; cancelAnimationFrame(stRaf);
+  if (!reducir) stRaf = requestAnimationFrame(tickStory);
+}
+function tickStory(t) {
+  if (!story.open) return;
+  if (stPausa) { stT0 += t - stPausa; stPausa = t; stRaf = requestAnimationFrame(tickStory); return; }
+  const k = Math.min(1, (t - stT0) / DUR), bar = story.querySelectorAll('.barras b')[stI];
+  if (bar) bar.style.width = (k * 100) + '%';
+  if (k >= 1) return pasoStory(1);
+  stRaf = requestAnimationFrame(tickStory);
+}
+function pasoStory(d) {
+  const n = stI + d;
+  if (n < 0) { stI = 0; return pintarStory(); }
+  if (n >= stLista.length) return story.close();
+  stI = n; pintarStory();
+}
+story.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-st]');
+  if (b) { if (b.dataset.st === 'x') story.close(); else pasoStory(+b.dataset.st); }
+  else if (e.target === story) story.close();
+});
+story.addEventListener('pointerdown', (e) => { if (e.target.closest('.zona,.media')) stPausa = performance.now(); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => story.addEventListener(ev, () => { if (stPausa) { stT0 += performance.now() - stPausa; stPausa = 0; } }));
+story.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') pasoStory(1); if (e.key === 'ArrowLeft') pasoStory(-1); });
+story.addEventListener('close', () => { cancelAnimationFrame(stRaf); if (stDe) stDe.focus(); });
 
 /* ---------- diálogo ---------- */
 const dlg = $('#dlg'); let volver = null;
@@ -770,7 +1199,7 @@ const cuenta = new IntersectionObserver((es) => es.forEach((e) => {
 document.querySelectorAll('.cifra .n').forEach((el) => cuenta.observe(el));
 
 const barras = document.querySelectorAll('.progreso i');
-const secciones = ['logros', 'lineas', 'modelo', 'equipo', 'contacto'].map((id) => document.getElementById(id));
+const secciones = ['logros', 'lineas', 'mapa', 'equipo', 'modelo', 'contacto'].map((id) => document.getElementById(id));
 const links = document.querySelectorAll('nav.menu a');
 function alScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
@@ -805,7 +1234,18 @@ addEventListener('scroll', alScroll, { passive: true });
 })();
 
 document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => { elegir(b.dataset.ir); document.getElementById('lineas').scrollIntoView({ behavior: reducir ? 'auto' : 'smooth' }); }));
-pintarFiltros(); pintarLogros(); elegir(lineaAct); alScroll(); observar();
+
+/* ---------- anillo de "Sumate" ---------- */
+(function () {
+  const g = $('#anilloS'); if (!g) return;
+  const cs = ['#3CBEDF', '#E57325', '#5DA537', '#703D90', '#FFFFFF'];
+  const p = (r, a) => [200 + r * Math.sin(a * Math.PI / 180), 200 - r * Math.cos(a * Math.PI / 180)];
+  const arc = (r, a0, a1) => { const [x0, y0] = p(r, a0), [x1, y1] = p(r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  g.innerHTML = cs.map((c, i) => `<path d="${arc(170, i * 72 + 5, i * 72 + 64)}" stroke="${c}" stroke-width="34" fill="none" opacity="${c === '#FFFFFF' ? .3 : 1}"/>`).join('')
+    + cs.map((c, i) => `<path d="${arc(118, i * 72 + 41, i * 72 + 100)}" stroke="${c}" stroke-width="10" fill="none" opacity="${c === '#FFFFFF' ? .2 : .55}"/>`).join('');
+})();
+
+pintarFiltros(); pintarVistas(); pintarLogros(); elegir(lineaAct); construirGrafo(); elegirNodo(null); alScroll(); observar();
 </script>
 
 </body>

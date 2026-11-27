@@ -26,9 +26,23 @@ Abrí `index.html` con doble clic en el navegador.
 
 El primer logro de la lista sale destacado en grande.
 
+## Mapa del centro
+
+El mapa se arma solo con dos listas del script de `index.html`:
+
+- `INV`: cada investigador/a con una clave corta y su nombre, por ejemplo `pinto: 'Noelia Pinto'`.
+- `RED`: una entrada por proyecto, en el mismo orden que `PROYECTOS`, con:
+  - `corto`: el nombre que se ve en el mapa;
+  - `dir`: las claves de quien dirige y codirige;
+  - `inv`: las claves de todo el equipo de investigación;
+  - `bec`: los nombres de becarios y becarias (`becN` si solo se sabe la cantidad);
+  - `rol` (opcional): roles especiales, como `{ gaona: 'Tesista' }`.
+
+Para sumar a alguien, agregalo a `INV` y poné su clave en el `inv` de sus proyectos.
+
 ## Otros contenidos
 
-En el mismo bloque de script están `LINEAS`, `PROYECTOS` y `GALERIA`, con el mismo formato.
+En el mismo bloque de script están `LINEAS`, `PROYECTOS` y `GALERIA`, con el mismo formato. Los logros se pueden ver como mosaico, historias, cronología o lista.
 
 ## Publicación
 
