@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>CInApTIC · UTN FRRe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Centro de Investigación Aplicada en Tecnologías de la Información y la Comunicación de la UTN Facultad Regional Resistencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700;1,800&display=swap">
+<style>
+/* Layout: banda azul CInApTIC (hero) + página blanca con bandas azul profundo; acentos con los cinco colores del logo. */
+:root{
+  --azul:#124366;      /* azul CInApTIC: color dominante de bandas */
+  --azul-hondo:#0C2F4A;
+  --navy:#263251;      /* primario UTN: tinta */
+  --celeste:#3CBEDF; --naranja:#E57325; --violeta:#703D90; --verde:#5DA537;
+  --blanco:#FFFFFF;
+  --hielo:#F1F7FB;     /* blanco con tinte celeste para superficies */
+  --linea:#D6E3EC;
+  --tinta:#1D2A44; --tinta-suave:#4F5E73; --sobre-azul:#C9DCEA;
+  --f-tit:"Barlow","Arial Narrow",Arial,sans-serif;
+  --f-txt:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --max:1200px;
+  --corte:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--blanco);color:var(--tinta);font-family:var(--f-txt);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--blanco)}
+h1,h2,h3,h4{font-family:var(--f-tit);margin:0;line-height:1.05;text-wrap:balance;color:inherit}
+p{margin:0}
+a{color:var(--azul)}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ojo{font-family:var(--f-tit);font-style:italic;font-weight:600;font-size:19px;color:var(--azul)}
+.h2{font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-.5px}
+.h2 em{font-style:italic;color:var(--azul)}
+.sec{padding-block:clamp(72px,10vw,128px)}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
+.cab>div:first-child{display:flex;flex-direction:column;gap:12px;max-width:720px}
+.lead{font-size:18px;color:var(--tinta-suave);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border:0;cursor:pointer;font-family:var(--f-tit);font-weight:700;font-size:18px;text-decoration:none;clip-path:var(--corte);transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.js .reveal.fuera{opacity:.001;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal.fuera{opacity:1;transform:none}}
+
+/* ---------- barra de progreso + header ---------- */
+.progreso{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:4px;z-index:70;display:flex;pointer-events:none}
+.progreso i{flex:1;transform-origin:left;transform:scaleX(0);transition:transform .1s linear}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+.logos{display:flex;align-items:center;gap:18px;text-decoration:none}
+.logos .utn{height:44px;width:auto}
+.logos .cin{height:32px;width:auto}
+.logos .sep{width:1px;height:38px;background:var(--linea)}
+nav.menu{display:flex;align-items:center;gap:6px}
+nav.menu a{position:relative;font-family:var(--f-tit);font-weight:600;font-size:16.5px;color:var(--tinta);text-decoration:none;padding:12px 12px}
+nav.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--c,var(--celeste));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav.menu a:hover::after,nav.menu a.activo::after{transform:scaleX(1)}
+nav.menu a.cta{margin-left:10px;background:var(--azul);color:#fff;clip-path:var(--corte);padding:12px 20px}
+nav.menu a.cta::after{display:none}
+nav.menu a.cta:hover{background:var(--navy)}
+.hamb{display:none;width:48px;height:48px;border:0;background:var(--azul);color:#fff;cursor:pointer;align-items:center;justify-content:center;clip-path:var(--corte)}
+.movil{position:fixed;inset:0;z-index:80;background:var(--azul);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 20px) max(20px,env(safe-area-inset-right,0px)) 32px max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
+.movil .fila{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.movil a.it{font-family:var(--f-tit);font-weight:700;font-size:34px;color:#fff;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:14px}
+.movil a.it span{width:12px;height:12px;background:var(--c)}
+.cerrar{width:48px;height:48px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--azul);color:#fff;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:clamp(56px,8vw,104px)}
+.hero .ojo{color:var(--celeste)}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;letter-spacing:-1px;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--celeste)}
+.hero p.bajo{font-size:19px;color:var(--sobre-azul);max-width:52ch}
+.hero .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn.cel{background:var(--celeste);color:var(--navy)}
+.btn.cel:hover{background:#fff}
+.btn.lin{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);clip-path:none}
+.btn.lin:hover{background:#fff;color:var(--azul)}
+.orbita{position:relative;width:min(480px,100%);aspect-ratio:1;margin-inline:auto}
+.orbita svg{width:100%;height:100%;overflow:visible}
+.orbita .giro{transform-origin:200px 200px;animation:giro 60s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.arco{cursor:pointer;transition:stroke-width .35s,opacity .35s}
+.arco:hover{opacity:1}
+.arco:focus{outline:none}
+.arco:focus-visible{stroke:#fff}
+.centro{position:absolute;inset:25%;border-radius:50%;background:#fff;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6%;gap:6px;box-shadow:0 20px 60px rgba(4,20,36,.45);pointer-events:none}
+.centro .barra{width:42px;height:6px;transition:background .4s}
+.centro small{font-family:var(--f-tit);font-style:italic;font-weight:600;font-size:14px;color:var(--tinta-suave)}
+.centro b{font-family:var(--f-tit);font-weight:800;font-size:clamp(18px,2.4vw,26px);line-height:1.05}
+.centro .n{font-family:var(--f-tit);font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1;color:var(--azul)}
+.centro span.t{font-size:13px;color:var(--tinta-suave)}
+.leyenda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px}
+.leyenda button{min-height:44px;padding:0 14px;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-family:var(--f-tit);font-weight:600;font-size:15px;transition:background .2s}
+.leyenda button i{width:12px;height:12px;background:var(--c)}
+.leyenda button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+
+/* ---------- cifras ---------- */
+.cifras{background:var(--azul-hondo);color:#fff}
+.cifras .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cifra{padding:34px 24px 34px 0;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c)}
+.cifra .n{font-family:var(--f-tit);font-weight:900;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.cifra .l{font-family:var(--f-tit);font-size:18px;color:var(--sobre-azul)}
+
+/* ---------- logros ---------- */
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:44px;padding:0 18px;border:2px solid var(--linea);background:#fff;cursor:pointer;font-family:var(--f-tit);font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s,color .2s}
+.filtros button i{width:10px;height:10px;background:var(--c)}
+.filtros button:hover{border-color:var(--azul)}
+.filtros button[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.filtros button .cnt{font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.logro{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);text-align:left;padding:0;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s;min-width:0}
+.logro:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(18,67,102,.16);border-color:transparent}
+.logro .foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--azul)}
+.logro .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.logro:hover .foto img{transform:scale(1.05)}
+.logro .foto::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.1)}
+.patron{position:absolute;inset:0;background-color:var(--azul);background-image:radial-gradient(var(--c) 2px,transparent 2.6px);background-size:22px 22px}
+.patron b{position:absolute;left:24px;bottom:56px;right:24px;font-family:var(--f-tit);font-weight:900;font-size:56px;line-height:.9;color:#fff;opacity:.95}
+.tag{position:absolute;left:0;bottom:0;z-index:1;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;background:var(--c);color:var(--ct);font-family:var(--f-tit);font-weight:700;font-size:14px}
+.logro .cuerpo{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.logro .fecha{font-family:var(--f-tit);font-style:italic;font-weight:600;font-size:15px;color:var(--azul)}
+.logro h3{font-size:22px;font-weight:700;line-height:1.12}
+.logro p{font-size:15px;color:var(--tinta-suave)}
+.logro .mas{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-tit);font-weight:700;color:var(--azul)}
+.logro.dest{grid-column:span 2;grid-row:span 2}
+.logro.dest .foto{aspect-ratio:auto;flex:1 1 340px}
+.logro.dest h3{font-size:clamp(26px,3vw,36px)}
+.logro.dest .cuerpo{flex:none}
+.logro.oculto{display:none}
+.nuevo{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px;border:2px dashed var(--linea);color:var(--tinta-suave);min-height:220px}
+.nuevo b{font-family:var(--f-tit);font-size:20px;color:var(--tinta)}
+
+/* ---------- líneas ---------- */
+.lineas{background:var(--hielo)}
+.pestanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.pest{position:relative;text-align:left;border:0;background:#fff;padding:24px 24px 22px;cursor:pointer;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pest::before{content:"";position:absolute;inset:0;background:var(--c);transform:translateY(calc(100% - 6px));transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:0}
+.pest>*{position:relative;z-index:1}
+.pest .k{font-family:var(--f-tit);font-weight:900;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);transition:color .3s}
+.pest h3{font-size:26px;font-weight:800;transition:color .3s}
+.pest p{font-size:15px;color:var(--tinta-suave);transition:color .3s}
+.pest:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(18,67,102,.12)}
+.pest[aria-pressed="true"]::before{transform:none}
+.pest[aria-pressed="true"] h3,.pest[aria-pressed="true"] .k,.pest[aria-pressed="true"] p{color:var(--ct)}
+.proyectos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.proy{text-align:left;border:0;border-left:6px solid var(--c);background:#fff;padding:22px 24px;cursor:pointer;display:flex;gap:18px;align-items:flex-start;transition:transform .25s,box-shadow .25s;animation:entra .45s both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.proy:hover{transform:translateX(4px);box-shadow:0 10px 26px rgba(18,67,102,.12)}
+.proy .num{font-family:var(--f-tit);font-weight:900;font-size:30px;line-height:1;color:var(--linea);min-width:42px}
+.proy h4{font-size:21px;font-weight:700;line-height:1.15;margin-bottom:6px}
+.proy p{font-size:14.5px;color:var(--tinta-suave)}
+.proy .dir{margin-top:10px;font-size:13.5px;color:var(--tinta)}
+.proy .abrir{margin-left:auto;flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--hielo);color:var(--azul)}
+
+/* ---------- modelo ---------- */
+.modelo{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.modelo .h2 em{color:var(--celeste)}
+.modelo .ojo{color:var(--celeste)}
+.modelo .lead{color:var(--sobre-azul)}
+.pasos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:p}
+.paso{position:relative;padding:28px 22px 30px;border-top:2px solid rgba(255,255,255,.2);display:flex;flex-direction:column;gap:10px;transition:background .3s}
+.paso::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--c);transition:width .5s}
+.paso:hover{background:rgba(255,255,255,.06)}
+.paso:hover::before,.paso.vis::before{width:100%}
+.paso svg{width:34px;height:34px;color:var(--c)}
+.paso h3{font-size:24px;font-weight:700}
+.paso p{font-size:15px;color:var(--sobre-azul)}
+
+/* ---------- equipo ---------- */
+.consejo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:48px;align-items:center;margin-bottom:64px}
+.consejo .txt{display:flex;flex-direction:column;gap:16px}
+.consejo .txt p{color:var(--tinta-suave);font-size:17px}
+.org{display:flex;align-items:center;gap:0;min-width:0}
+.org .dir{flex:none;flex-direction:column;text-align:center;position:relative;padding-right:28px}
+.org .dir::after{content:"";position:absolute;right:0;top:56px;width:28px;border-top:2px solid var(--linea)}
+.org .dir .av{width:112px;height:112px;font-size:34px;border-width:7px}
+.org .dir .rol{background:var(--violeta);color:#fff;font-size:15px}
+.ramas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.ramas>li{position:relative;padding-left:32px;display:flex;align-items:center;gap:0}
+.ramas>li::before{content:"";position:absolute;left:0;top:50%;width:26px;border-top:2px solid var(--linea)}
+.ramas>li::after{content:"";position:absolute;left:0;top:-9px;bottom:-9px;border-left:2px solid var(--linea)}
+.ramas>li:first-child::after{top:50%}
+.ramas>li:last-child::after{bottom:50%}
+.ramas .sub{margin-left:26px;gap:10px}
+.ramas .inv>.nodo{position:relative}
+.ramas .inv>.nodo::after{content:"";position:absolute;right:-26px;top:50%;width:26px;border-top:2px solid var(--linea)}
+.nodo{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;text-align:left;transition:opacity .3s,transform .3s}
+button.nodo{cursor:pointer;padding:6px 10px 6px 6px}
+button.nodo:hover{transform:translateX(4px);background:var(--hielo)}
+.org:has(.nodo:hover) .nodo:not(:hover){opacity:.45}
+.nodo .av{flex:none;width:76px;height:76px;border-radius:50%;border:6px solid var(--c);display:flex;align-items:center;justify-content:center;background:var(--hielo);font-family:var(--f-tit);font-weight:800;font-size:24px;color:var(--azul);box-shadow:0 0 0 3px #fff inset}
+.nodo.chico .av{width:56px;height:56px;font-size:18px;border-width:5px}
+.nodo .nm{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.nodo.dir .nm{align-items:center;margin-top:10px}
+.nodo b{font-family:var(--f-tit);font-weight:700;font-size:18px;line-height:1.1;color:var(--tinta)}
+.nodo.chico b{font-size:16px}
+.nodo .rol{display:inline-block;padding:3px 10px;background:var(--r,var(--celeste));color:var(--navy);font-family:var(--f-tit);font-weight:700;font-size:13px}
+.nodo small{font-size:13.5px;color:var(--tinta-suave);line-height:1.3}
+.galeria{columns:4 240px;column-gap:16px}
+.galeria button{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:var(--azul);cursor:zoom-in;break-inside:avoid;position:relative;overflow:hidden;text-align:left}
+.galeria img{width:100%;transition:transform .6s,opacity .3s}
+.galeria button:hover img{transform:scale(1.04);opacity:.85}
+.galeria .pie{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(12,47,74,.92));color:#fff;font-size:14px;line-height:1.4;transform:translateY(30%);opacity:0;transition:transform .35s,opacity .35s}
+.galeria button:hover .pie,.galeria button:focus-visible .pie{transform:none;opacity:1}
+
+/* ---------- radio + contacto ---------- */
+.contacto{background:var(--hielo)}
+.cajas{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.caja{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+.caja.az{background:var(--azul);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 48px),calc(100% - 48px) 100%,0 100%)}
+.caja.az .h2{font-size:clamp(32px,4vw,48px)}
+.caja.az em{color:var(--celeste);font-style:italic}
+.caja.az p{color:var(--sobre-azul);font-size:17px}
+.caja.bl{background:#fff;border:1px solid var(--linea)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mail code{font-family:var(--f-txt);font-size:18px;background:rgba(255,255,255,.1);padding:12px 16px;user-select:all}
+.copiar{min-height:48px;padding:0 18px;border:0;background:var(--celeste);color:var(--navy);font-family:var(--f-tit);font-weight:700;font-size:16px;cursor:pointer}
+.ondas{display:flex;align-items:flex-end;gap:5px;height:46px}
+.ondas i{width:7px;background:var(--c);animation:onda 1.2s ease-in-out infinite;transform-origin:bottom}
+@keyframes onda{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+footer{background:var(--azul-hondo);color:var(--sobre-azul);padding-block:56px 40px}
+footer .wrap{display:flex;flex-direction:column;gap:32px}
+footer .fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:flex-start}
+footer .logos .utn{height:46px}
+footer .logos .cin{height:34px}
+footer .logos .sep{background:rgba(255,255,255,.25)}
+footer a{color:#fff}
+.firma{display:flex;gap:6px;align-items:center}
+.firma i{height:6px;width:18px;background:var(--c)}
+.firma i:first-child{width:110px}
+footer small{font-size:13px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px}
+
+/* ---------- diálogos ---------- */
+dialog{border:0;padding:0;max-width:min(920px,calc(100% - 32px));width:100%;max-height:calc(100% - 32px);background:#fff;color:var(--tinta);box-shadow:0 30px 80px rgba(4,20,36,.5)}
+dialog::backdrop{background:rgba(12,47,74,.78);backdrop-filter:blur(4px)}
+dialog[open]{animation:sube .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dlg .ph{position:relative;min-height:320px;background:var(--azul)}
+.dlg .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dlg .in{padding:36px 34px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.dlg h3{font-size:32px;font-weight:800}
+.dlg p{color:var(--tinta-suave);font-size:16px}
+.dlg .equipo{font-size:15px;color:var(--tinta);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--linea);padding-top:14px}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;background:#fff;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;background:var(--c);color:var(--ct);font-family:var(--f-tit);font-weight:700;font-size:14px}
+dialog.lb{background:transparent;box-shadow:none;max-width:min(1100px,calc(100% - 24px))}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb img{max-height:78vh;width:auto;max-width:100%}
+.lb figcaption{color:#fff;font-size:15px;max-width:70ch;text-align:center}
+.lb .nav{display:flex;gap:10px}
+.lb .nav button{width:48px;height:48px;border:0;background:#fff;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  nav.menu{display:none}
+  .hamb{display:inline-flex}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .orbita{width:min(400px,100%)}
+  .cifras .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .consejo,.cajas{grid-template-columns:minmax(0,1fr)}
+  .org{flex-direction:column;align-items:flex-start}
+  .org .dir{flex-direction:row;text-align:left;padding:0 0 22px 0}
+  .org .dir .nm{align-items:flex-start;margin:0}
+  .org .dir::after{right:auto;left:52px;top:auto;bottom:0;width:0;height:22px;border-top:0;border-left:2px solid var(--linea)}
+  .org .dir .av{width:96px;height:96px}
+  .ramas{margin-left:52px}
+  .ramas>li{flex-direction:column;align-items:flex-start}
+  .ramas>li::before{top:38px}
+  .ramas>li:first-child::after{top:0}
+  .ramas>li:last-child::after{bottom:auto;height:38px}
+  .ramas .sub{margin:12px 0 0 24px}
+  .ramas .sub>li::before{top:34px}
+  .ramas .sub>li:last-child::after{height:34px}
+  .ramas .inv>.nodo::after{right:auto;left:38px;top:76px;width:0;height:12px;border-top:0;border-left:2px solid var(--linea)}
+}
+@media (max-width:680px){
+  .logos .utn{height:36px}.logos .cin{height:26px}.logos{gap:12px}
+  .grilla,.proyectos,.pestanas,.pasos{grid-template-columns:minmax(0,1fr)}
+  .logro.dest{grid-column:auto;grid-row:auto}
+  .logro.dest .foto{aspect-ratio:4/3;flex:none}
+  .dlg{grid-template-columns:minmax(0,1fr)}
+  .dlg .ph{min-height:220px}
+  .dlg .in{padding:26px 22px}
+  .pest{padding:18px 20px}
+  .pest p{display:none}
+  .centro small{display:none}
+  .centro span.t{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+
+<div class="progreso" aria-hidden="true"><i style="background:#3CBEDF"></i><i style="background:#E57325"></i><i style="background:#5DA537"></i><i style="background:#703D90"></i><i style="background:#124366"></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logos" href="#inicio" aria-label="CInApTIC · UTN Facultad Regional Resistencia, ir al inicio">
+      <img class="utn" src="assets/utn-frre-navy.png" alt="UTN Facultad Regional Resistencia">
+      <span class="sep" aria-hidden="true"></span>
+      <img class="cin" src="assets/cinaptic-simple.png" alt="CInApTIC">
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#logros" style="--c:#E57325">Logros</a>
+      <a href="#lineas" style="--c:#3CBEDF">Investigación</a>
+      <a href="#modelo" style="--c:#5DA537">Qué hacemos</a>
+      <a href="#equipo" style="--c:#703D90">Equipo</a>
+      <a class="cta" href="#contacto">Contacto</a>
+    </nav>
+    <button class="hamb" id="abrirMenu" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="movil" id="menuMovil" hidden>
+  <div class="fila">
+    <img src="assets/cinaptic-simple-blanco.png" alt="CInApTIC" style="height:30px;width:auto">
+    <button class="cerrar" id="cerrarMenu" type="button" aria-label="Cerrar menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <a class="it" href="#logros" style="--c:#E57325"><span></span>Logros</a>
+  <a class="it" href="#lineas" style="--c:#3CBEDF"><span></span>Investigación</a>
+  <a class="it" href="#modelo" style="--c:#5DA537"><span></span>Qué hacemos</a>
+  <a class="it" href="#equipo" style="--c:#703D90"><span></span>Equipo</a>
+  <a class="it" href="#contacto" style="--c:#fff"><span></span>Contacto</a>
+</div>
+
+<main id="inicio">
+<section class="hero" aria-labelledby="titulo">
+  <canvas id="puntos" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="ojo">UTN Facultad Regional Resistencia · Chaco</span>
+      <h1 id="titulo">Investigación aplicada en TIC, <em>comprometida con el NEA</em></h1>
+      <p class="bajo">Somos el Centro de Investigación Aplicada en Tecnologías de la Información y la Comunicación. Desarrollamos proyectos para el sector productivo, la administración pública, la salud y el ambiente, y formamos a quienes van a seguir investigando.</p>
+      <div class="acc">
+        <a class="btn cel" href="#logros">Ver logros <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg></a>
+        <a class="btn lin" href="#lineas">Líneas de investigación</a>
+      </div>
+    </div>
+    <div>
+      <div class="orbita">
+        <svg viewBox="0 0 400 400" id="anillo" role="group" aria-label="Líneas de investigación">
+          <g class="giro" id="giro" aria-hidden="true"></g>
+          <g id="arcos"></g>
+        </svg>
+        <div class="centro" aria-live="polite">
+          <span class="barra" id="cBarra"></span>
+          <small>Línea de investigación</small>
+          <b id="cNombre"></b>
+          <span class="n" id="cNum"></span>
+          <span class="t" id="cTxt"></span>
+        </div>
+      </div>
+      <div class="leyenda" id="leyenda" role="group" aria-label="Elegí una línea"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cifras" aria-label="El centro en números">
+  <div class="wrap">
+    <div class="cifra" style="--c:#3CBEDF"><span class="n" data-n="3">3</span><span class="l">líneas de investigación</span></div>
+    <div class="cifra" style="--c:#E57325"><span class="n" data-n="9">9</span><span class="l">proyectos vigentes</span></div>
+    <div class="cifra" style="--c:#5DA537"><span class="n" data-n="40" data-suf="+">40+</span><span class="l">investigadores y becarios</span></div>
+    <div class="cifra" style="--c:#FFFFFF"><span class="n" data-n="13">13</span><span class="l">trabajos en el CoNaIISI 2026</span></div>
+  </div>
+</section>
+
+<section class="sec" id="logros" aria-labelledby="tLogros">
+  <div class="wrap">
+    <div class="cab reveal">
+      <div>
+        <span class="ojo">Lo que logramos</span>
+        <h2 class="h2" id="tLogros">Logros <em>destacados</em></h2>
+      </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar logros"></div>
+    </div>
+    <div class="grilla" id="grilla"></div>
+  </div>
+</section>
+
+<section class="sec lineas" id="lineas" aria-labelledby="tLineas">
+  <div class="wrap">
+    <div class="cab reveal">
+      <div>
+        <span class="ojo">Qué investigamos</span>
+        <h2 class="h2" id="tLineas">Tres líneas, <em>nueve proyectos</em></h2>
+      </div>
+      <p class="lead">Elegí una línea para ver sus proyectos vigentes. Cada proyecto se abre con su objetivo y su equipo.</p>
+    </div>
+    <div class="pestanas" id="pestanas" role="group" aria-label="Líneas de investigación"></div>
+    <div class="proyectos" id="proyectos"></div>
+  </div>
+</section>
+
+<section class="sec modelo" id="modelo" aria-labelledby="tModelo">
+  <div class="wrap">
+    <div class="cab reveal">
+      <div>
+        <span class="ojo">Cómo trabajamos</span>
+        <h2 class="h2" id="tModelo">Del laboratorio <em>al medio</em></h2>
+      </div>
+      <p class="lead">Nuestro modelo de acción une la investigación con la sociedad: cada proyecto busca publicar, difundir, transferir y formar.</p>
+    </div>
+    <div class="pasos reveal">
+      <div class="paso" style="--c:#3CBEDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><h3>Innovación</h3><p>Proponemos nuevas metodologías, prácticas y tecnologías.</p></div>
+      <div class="paso" style="--c:#E57325"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M14 4v6h6M8 14h8M8 18h5"/></svg><h3>Publicaciones</h3><p>Validamos lo que hacemos en revistas y congresos científicos.</p></div>
+      <div class="paso" style="--c:#5DA537"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><h3>Difusión</h3><p>Acercamos la ciencia con eventos, radio y actividades abiertas.</p></div>
+      <div class="paso" style="--c:#FFFFFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg><h3>Transferencia</h3><p>Damos capacitaciones, talleres y mentoring a otras organizaciones.</p></div>
+      <div class="paso" style="--c:#3CBEDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><h3>Formación de RR. HH.</h3><p>Formamos estudiantes, becarios y graduados en investigación.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="equipo" aria-labelledby="tEquipo">
+  <div class="wrap">
+    <div class="consejo reveal">
+      <div class="txt">
+        <span class="ojo">El equipo</span>
+        <h2 class="h2" id="tEquipo">Quiénes <em>somos</em></h2>
+        <p>El Consejo del CInApTIC reúne a la dirección, las coordinaciones de las áreas de Formación, Investigación y Vinculación, y a quienes coordinan cada línea de investigación.</p>
+        <p style="font-size:15px">Tocá una coordinación de línea para ver sus proyectos.</p>
+      </div>
+      <div class="org" aria-label="Organigrama del Consejo del CInApTIC">
+        <div class="nodo dir" style="--c:#703D90"><span class="av">VB</span><span class="nm"><b>Verónica Bollati</b><span class="rol">Directora</span></span></div>
+        <ul class="ramas">
+          <li><div class="nodo" style="--c:#3CBEDF"><span class="av">LC</span><span class="nm"><b>Liliana Cuenca Pletsch</b><span class="rol">Coordinadora</span><small>Área de Formación</small></span></div></li>
+          <li class="inv"><div class="nodo" style="--c:#3CBEDF"><span class="av">NP</span><span class="nm"><b>Noelia Pinto</b><span class="rol">Coordinadora</span><small>Área de Investigación</small></span></div>
+            <ul class="ramas sub">
+              <li><button type="button" class="nodo chico" data-ir="com" style="--c:#3CBEDF"><span class="av">DB</span><span class="nm"><b>Diego Bolatti</b><span class="rol" style="--r:#E57325">Coordinador</span><small>Línea Comunicaciones</small></span></button></li>
+              <li><button type="button" class="nodo chico" data-ir="is" style="--c:#E57325"><span class="av">GT</span><span class="nm"><b>Gabriela Tomaselli</b><span class="rol" style="--r:#E57325">Coordinadora</span><small>Línea Ingeniería de Software</small></span></button></li>
+              <li><button type="button" class="nodo chico" data-ir="si" style="--c:#703D90"><span class="av">JR</span><span class="nm"><b>Jorge Roa</b><span class="rol" style="--r:#E57325">Coordinador</span><small>Línea Sistemas Inteligentes</small></span></button></li>
+            </ul>
+          </li>
+          <li><div class="nodo" style="--c:#3CBEDF"><span class="av">SG</span><span class="nm"><b>Sergio Gramajo</b><span class="rol">Coordinador</span><small>Área de Vinculación</small></span></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="galeria reveal" id="galeria"></div>
+  </div>
+</section>
+
+<section class="sec contacto" id="contacto" aria-labelledby="tContacto">
+  <div class="wrap cajas">
+    <div class="caja az">
+      <h2 class="h2" id="tContacto">¿Querés investigar <em>con nosotros?</em></h2>
+      <p>Escribinos por Instagram para conocer las convocatorias de becas para estudiantes y graduados, o para proponer un trabajo en conjunto con tu organización.</p>
+      <a class="btn cel" href="https://www.instagram.com/cinaptic.frre/" target="_blank" rel="noopener" style="align-self:flex-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@cinaptic.frre</a>
+      <p style="font-size:15px">Dirección: Dra. Verónica Bollati</p>
+    </div>
+    <div class="caja bl">
+      <div class="ondas" aria-hidden="true"><i style="--c:#3CBEDF;animation-delay:0s;height:100%"></i><i style="--c:#E57325;animation-delay:.15s;height:100%"></i><i style="--c:#5DA537;animation-delay:.3s;height:100%"></i><i style="--c:#703D90;animation-delay:.45s;height:100%"></i><i style="--c:#124366;animation-delay:.6s;height:100%"></i><i style="--c:#3CBEDF;animation-delay:.75s;height:100%"></i></div>
+      <span class="ojo">Radio y podcast</span>
+      <h3 style="font-size:34px;font-weight:800">Investigando ANDO</h3>
+      <p style="color:var(--tinta-suave)">Nuestro programa en Radio Universidad UTN para contar la ciencia y la tecnología que se hace en la región. También está en Spotify.</p>
+      <a class="btn" href="https://open.spotify.com/show/6vdz9wDRhoB28Wr8jIQ7MU" target="_blank" rel="noopener" style="background:var(--azul);color:#fff;align-self:flex-start">Escuchar en Spotify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fila">
+      <div class="logos">
+        <img class="utn" src="assets/utn-frre-blanco.png" alt="UTN Facultad Regional Resistencia">
+        <span class="sep" aria-hidden="true"></span>
+        <img class="cin" src="assets/cinaptic-simple-blanco.png" alt="CInApTIC">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;max-width:420px">
+        <b style="color:#fff;font-family:var(--f-tit);font-size:18px">Centro de Investigación Aplicada en Tecnologías de la Información y la Comunicación</b>
+        <span>UTN Facultad Regional Resistencia · French 414, Resistencia, Chaco</span>
+        <a href="https://www.instagram.com/cinaptic.frre/" target="_blank" rel="noopener">Instagram: @cinaptic.frre</a>
+      </div>
+    </div>
+    <div class="firma" aria-hidden="true"><i style="--c:#fff"></i><i style="--c:#3CBEDF"></i><i style="--c:#E57325"></i><i style="--c:#5DA537"></i><i style="--c:#703D90"></i></div>
+    <small>© 2026 CInApTIC · UTN Facultad Regional Resistencia. Chaco, Argentina.</small>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTit"></dialog>
+<dialog id="lb" class="lb" aria-label="Foto ampliada"></dialog>
+
+<script>
+/* =========================================================
+   CONTENIDO EDITABLE
+   Para sumar un logro, copiá un bloque de LOGROS y cambiá sus datos.
+   cat: premios | eventos | internacional | difusion
+   foto: ruta en assets/ (o '' si no hay foto)
+   ========================================================= */
+const CATS = {
+  premios:       { nombre: 'Premios',       c: '#E57325', ct: '#1D2A44' },
+  eventos:       { nombre: 'Eventos',       c: '#3CBEDF', ct: '#1D2A44' },
+  internacional: { nombre: 'Internacional', c: '#703D90', ct: '#FFFFFF' },
+  difusion:      { nombre: 'Difusión',      c: '#5DA537', ct: '#1D2A44' }
+};
+
+const LOGROS = [
+  { cat: 'premios', fecha: 'Noviembre 2026', titulo: 'Mauricio Castro, premiado en el CoNaIISI 2026',
+    texto: 'Nuestro becario recibió un premio en el Track de Estudiantes del congreso, en la categoría trabajo extracátedra.',
+    foto: 'assets/premio.jpg', pos: '45% 40%', link: '' },
+  { cat: 'eventos', fecha: '12 y 13 de noviembre de 2026', titulo: 'Fuimos sede del CoNaIISI 2026',
+    texto: 'La UTN FRRe recibió el 14.º Congreso Nacional de Ingeniería Informática / Sistemas de Información, con la organización del CInApTIC.',
+    foto: 'assets/cierre.jpg', pos: '50% 45%', link: 'https://conaiisi2026.frre.utn.edu.ar/' },
+  { cat: 'eventos', fecha: 'Noviembre 2026', titulo: '13 trabajos en el CoNaIISI 2026',
+    texto: 'Investigadoras, investigadores y becarios presentaron ponencias, dieron talleres y moderaron sesiones.',
+    foto: 'assets/aria.jpg', pos: '50% 40%', link: '' },
+  { cat: 'eventos', fecha: '12 de noviembre de 2026', titulo: 'Keynote de apertura: Software que construye software',
+    texto: 'El Dr. Mariano Minoli abrió el congreso con una charla sobre el nuevo ciclo de desarrollo impulsado por IA.',
+    foto: 'assets/apertura.jpg', pos: '50% 70%', link: '' },
+  { cat: 'internacional', fecha: '2026', titulo: 'Un estándar internacional de la UIT',
+    texto: 'Una investigación de la línea de Comunicaciones y Ciberseguridad fue aceptada como estándar: Intelligent Anomaly Detection System for Internet of Things.',
+    foto: '', marca: 'UIT', link: 'https://infoqom.com.ar/una-investigacion-de-utn-resistencia-dara-origen-a-un-estandar-mundial-para-proteger-dispositivos-conectados-a-internet/' },
+  { cat: 'premios', fecha: '2026', titulo: '2.º puesto en la final internacional de Huawei ICT',
+    texto: 'Tres becarios del centro, con el equipo MateCH, viajaron a China para la final del concurso de innovación de Huawei.',
+    foto: 'assets/huawei.jpg', pos: '50% 30%', link: 'https://www.novachaco.com/nota.asp?t=La-Legislatura-reconocio-a-estudiantes-que-alcanzaron-el-podio-en-la-Huawei-ICT-Competition&id=367003&id_tiponota=22' },
+  { cat: 'premios', fecha: '2026', titulo: 'Distinción a la Dra. Verónica Bollati',
+    texto: 'El Poder Legislativo del Chaco distinguió a la directora del CInApTIC como mujer científica con trayectoria.',
+    foto: 'assets/bollati-acuna.jpg', pos: '50% 30%', link: 'https://www.frre.utn.edu.ar/noticias/dos-investigadoras-de-utn-frre-fueron-distinguidas/' },
+  { cat: 'premios', fecha: '2026', titulo: 'Becarios premiados en el 4.º Simposio Latinoamericano',
+    texto: 'La UTN FRRe fue sede del Simposio de Educación, Tecnología y Ciencia. Becarios del centro presentaron pósters y dos obtuvieron premios.',
+    foto: 'assets/posters-simposio.jpg', pos: '50% 40%', link: 'https://www.frre.utn.edu.ar/noticias/simposio-latinoamericano-openday/' },
+  { cat: 'internacional', fecha: '2026', titulo: 'Movilidad con Francia: programa ARFITEC',
+    texto: 'Denise Pujalte cursó un semestre en Francia y la Ing. María José Ojeda hizo una estancia de investigación premiada como Second Best Paper en un congreso internacional.',
+    foto: '', marca: 'ARFITEC', link: 'https://www.frre.utn.edu.ar/noticias/utn-frre-presente-en-encuentro-internacional-para/' },
+  { cat: 'internacional', fecha: '2026', titulo: 'Doble titulación con España',
+    texto: 'El Ing. Germán Gaona, doctorando del centro, cursa una doble titulación con una universidad española e hizo una estancia allá.',
+    foto: '', marca: 'ES', link: '' },
+  { cat: 'difusion', fecha: 'Cada semana', titulo: 'Investigando ANDO, en Radio Universidad UTN',
+    texto: 'Programa de radio y podcast en Spotify, iniciativa de la dirección del centro para difundir la ciencia y la tecnología.',
+    foto: 'assets/investigando-ando.jpg', pos: '50% 35%', link: 'https://open.spotify.com/show/6vdz9wDRhoB28Wr8jIQ7MU' },
+  { cat: 'difusion', fecha: '2026', titulo: 'Ada Lovelace, sede Resistencia',
+    texto: 'Coordinamos este evento para niñas y adolescentes, con actividades lúdicas que las acercan a las disciplinas STEM.',
+    foto: '', marca: 'STEM', link: 'https://larevistadelchaco.com.ar/contenido/8106/ada-lovelace-day-utn-invita-a-ninas-y-adolescentes-a-una-actividad-para-desperta' },
+  { cat: 'eventos', fecha: '2026', titulo: 'Jornadas de Calidad y Agilidad de Software',
+    texto: 'Evento regional co-organizado por el centro sobre calidad y agilidad en el desarrollo de software.',
+    foto: '', marca: 'QA', link: '' }
+];
+
+const LINEAS = [
+  { id: 'is', nombre: 'Ingeniería de Software', c: '#E57325', ct: '#1D2A44',
+    desc: 'Calidad de software, métodos ágiles, gestión de requerimientos y gobierno del dato.' },
+  { id: 'com', nombre: 'Comunicaciones', c: '#3CBEDF', ct: '#1D2A44',
+    desc: 'Internet de las cosas, ciberseguridad de redes y aplicaciones en salud y ambiente.' },
+  { id: 'si', nombre: 'Sistemas Inteligentes', c: '#703D90', ct: '#FFFFFF',
+    desc: 'Procesamiento de imágenes, modelos inteligentes y ciencia de datos aplicados.' }
+];
+
+const PROYECTOS = [
+  { linea: 'si', titulo: 'Caracterización morfológica de semillas de algodón', texto: 'Clasificación mediante procesamiento digital de imágenes, con software de código abierto y hardware de bajo costo (REPAECI729).', dir: 'Dir. Mario Cleva · Codir. Diego Liska', equipo: ['Becarios: M. N. Castro, M. Beneyto y L. Acosta'] },
+  { linea: 'com', titulo: 'DiMIASA · IoT en salud y ambiente', texto: 'Diseño de modelos inteligentes de IoT aplicados a salud y ambiente: arquitecturas, prototipos y transferencia al medio.', dir: 'Dir. Sergio Gramajo · Codir. Reinaldo Scappini', equipo: ['Doctorandos: L. Flaschka y C. Cortés Parra', '5 becarios'] },
+  { linea: 'com', titulo: 'Ciberseguridad en redes IoT', texto: 'Marco de controles de ciberseguridad para la gestión y el control de redes IoT, validado con empresas del medio.', dir: 'Dir. Diego Bolatti · Codir. Reinaldo Scappini', equipo: ['Becarios: G. Orban, T. Duarte, C. Zeniquel y M. Insaurralde'] },
+  { linea: 'is', titulo: 'Estimación ágil', texto: 'Métodos, técnicas y herramientas para mejorar y evaluar la capacidad de producción de entregables.', dir: 'Dir. César Acuña · Codir. Nicolás Tortosa', equipo: ['Becarios: F. González, Y. Marain, C. Diez y E. Machuanin'] },
+  { linea: 'is', titulo: 'Requerimientos ágiles', texto: 'Métodos y herramientas para mejorar y evaluar la calidad de requisitos en proyectos ágiles de software (modelo QuAM).', dir: 'Dir. Noelia Pinto · Codir. Gabriela Tomaselli', equipo: ['Becarios: D. Martínez, J. Zapata, J. Bianciotto, V. Honnorat y M. López Soto'] },
+  { linea: 'is', titulo: 'Gobierno del dato en AAPP del NEA', texto: 'Análisis, adaptación e implementación de modelos de gobierno y calidad de datos en organismos de la administración pública del NEA (SITCRE0008590).', dir: 'Dir. Verónica Bollati · Codir. Liliana Cuenca Pletsch', equipo: ['Tesistas: M. Arias y G. Gaona', 'Investigadores: M. Minoli e I. Caballero (España)', 'Becarios: A. Ferrazzano, C. Aguirre y D. Pujalte'] },
+  { linea: 'is', titulo: 'Agile Driven Education (ADE)', texto: 'Innovación y evaluación del aprendizaje basado en agilidad (RETETC665). Proyecto conjunto GIESIN + CInApTIC.', dir: 'Dir. Verónica Bollati · Codir. Valeria Sandobal Verón', equipo: ['Investigadores: M. Arias, M. del C. Maurel, L. Cuenca Pletsch, R. Portillo y M. J. Ojeda', 'Becarios: J. C. Nunin Capra y M. E. Machado Benítez'] },
+  { linea: 'is', titulo: 'Construyendo Futuro', texto: 'Gobernanza de datos con enfoque en igualdad, inclusión e impacto social.', dir: 'Dir. Noelia Pinto · Codir. Claudia Dido (FRVT)', equipo: [] },
+  { linea: 'is', titulo: 'Universidades como modelos de sostenibilidad', texto: 'Tecnologías y prácticas para la gestión académica y administrativa con perspectiva sostenible en la UTN (PID interfacultad).', dir: 'Dir. Noelia Pinto · Codir. Liliana Cuenca Pletsch', equipo: ['Investigadoras: G. Kupervaser y D. Aquino'] }
+];
+
+const GALERIA = [
+  { src: 'assets/bollati-acuna.jpg', pie: 'Dra. Verónica Bollati, directora del centro y de Ingeniería en Sistemas de Información, junto al Dr. César Acuña, ex director del centro y secretario académico de la UTN FRRe.' },
+  { src: 'assets/investigadoras.jpg', pie: 'Dra. Valeria Sandobal Verón (secretaria de Ciencia y Tecnología), Dra. Verónica Bollati (directora ISI y CInApTIC) y Dra. Noelia Pinto (vicedecana de la UTN FRRe).' },
+  { src: 'assets/iccti.jpg', pie: 'El CInApTIC en eventos de difusión del ICCTI (Instituto Chaqueño de Ciencia, Tecnología e Innovación).' },
+  { src: 'assets/noche-universidades.jpg', pie: 'El equipo en la Noche de las Universidades.' },
+  { src: 'assets/posters-simposio.jpg', pie: 'Becarios presentando sus pósters en el 4.º Simposio Latinoamericano de Educación, Tecnología y Ciencia.' },
+  { src: 'assets/expo.jpg', pie: 'Becarios exponiendo en el CoNaIISI 2026.' },
+  { src: 'assets/becario-congreso.jpg', pie: 'Becario exponiendo su trabajo en un congreso.' },
+  { src: 'assets/delegacion-conaiisi.jpg', pie: 'Delegación de la UTN FRRe en el CoNaIISI.' },
+  { src: 'assets/ade-cuenca.jpg', pie: 'Mg. Liliana Cuenca Pletsch exponiendo sobre Agile Driven Education (ADE).' },
+  { src: 'assets/huawei.jpg', pie: 'Becarios en la final internacional del Huawei ICT Competition (China): 2.º puesto con el equipo MateCH.' },
+  { src: 'assets/investigando-ando.jpg', pie: 'Primer programa de Investigando ANDO, en Radio Universidad UTN.' }
+];
+
+/* ========================================================= */
+document.documentElement.classList.add('js');
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const flecha = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 8v10H8"/></svg>';
+const cruz = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pref = {};
+try { pref = JSON.parse(localStorage.getItem('cinaptic') || '{}'); } catch (e) {}
+const guardar = (k, v) => { pref[k] = v; try { localStorage.setItem('cinaptic', JSON.stringify(pref)); } catch (e) {} };
+
+/* ---------- menú móvil ---------- */
+const mm = $('#menuMovil'), ab = $('#abrirMenu');
+ab.addEventListener('click', () => { mm.hidden = false; ab.setAttribute('aria-expanded', 'true'); $('#cerrarMenu').focus(); });
+const cerrarM = () => { mm.hidden = true; ab.setAttribute('aria-expanded', 'false'); };
+$('#cerrarMenu').addEventListener('click', () => { cerrarM(); ab.focus(); });
+mm.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrarM));
+
+/* ---------- anillo de líneas ---------- */
+const C = 200;
+const polar = (r, a) => [C + r * Math.sin(a * Math.PI / 180), C - r * Math.cos(a * Math.PI / 180)];
+const arco = (r, a0, a1) => { const [x0, y0] = polar(r, a0), [x1, y1] = polar(r, a1); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+const NS = 'http://www.w3.org/2000/svg';
+// anillo exterior con los cinco colores del logo, girando
+['#3CBEDF', '#E57325', '#5DA537', '#703D90', '#FFFFFF'].forEach((c, i) => {
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', arco(188, i * 72 + 4, i * 72 + 62));
+  p.setAttribute('stroke', c); p.setAttribute('stroke-width', '6'); p.setAttribute('fill', 'none'); p.setAttribute('stroke-linecap', 'butt');
+  p.setAttribute('opacity', c === '#FFFFFF' ? '.5' : '.9');
+  $('#giro').appendChild(p);
+});
+for (let i = 0; i < 60; i++) {
+  const [x, y] = polar(168, i * 6);
+  const d = document.createElementNS(NS, 'circle');
+  d.setAttribute('cx', x); d.setAttribute('cy', y); d.setAttribute('r', i % 5 ? 1.2 : 2.4); d.setAttribute('fill', '#FFFFFF'); d.setAttribute('opacity', '.35');
+  $('#giro').appendChild(d);
+}
+let lineaAct = pref.linea || 'is';
+const arcos = LINEAS.map((l, i) => {
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', arco(126, i * 120 + 5, i * 120 + 115));
+  p.setAttribute('stroke', l.c); p.setAttribute('fill', 'none');
+  p.setAttribute('class', 'arco'); p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button');
+  p.setAttribute('aria-label', 'Ver ' + l.nombre);
+  p.addEventListener('click', () => elegir(l.id));
+  p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(l.id); } });
+  $('#arcos').appendChild(p);
+  return p;
+});
+$('#leyenda').innerHTML = LINEAS.map((l) => `<button type="button" data-l="${l.id}" style="--c:${l.c}"><i></i>${esc(l.nombre)}</button>`).join('');
+$('#leyenda').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir(b.dataset.l); });
+$('#pestanas').innerHTML = LINEAS.map((l) => {
+  const n = PROYECTOS.filter((p) => p.linea === l.id).length;
+  return `<button type="button" class="pest" data-l="${l.id}" style="--c:${l.c};--ct:${l.ct}"><span class="k">${n} ${n === 1 ? 'proyecto' : 'proyectos'}</span><h3>${esc(l.nombre)}</h3><p>${esc(l.desc)}</p></button>`;
+}).join('');
+$('#pestanas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir(b.dataset.l); });
+
+function elegir(id) {
+  lineaAct = id; guardar('linea', id);
+  const l = LINEAS.find((x) => x.id === id);
+  const lista = PROYECTOS.filter((p) => p.linea === id);
+  arcos.forEach((p, i) => { const on = LINEAS[i].id === id; p.setAttribute('stroke-width', on ? '44' : '26'); p.setAttribute('opacity', on ? '1' : '.4'); p.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('#leyenda button, #pestanas button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === id));
+  $('#cBarra').style.background = l.c;
+  $('#cNombre').textContent = l.nombre;
+  $('#cNum').textContent = lista.length;
+  $('#cTxt').textContent = lista.length === 1 ? 'proyecto vigente' : 'proyectos vigentes';
+  $('#proyectos').innerHTML = lista.map((p, i) => `
+    <button type="button" class="proy" data-i="${PROYECTOS.indexOf(p)}" style="--c:${l.c};animation-delay:${i * 60}ms">
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <span style="flex:1;min-width:0"><h4>${esc(p.titulo)}</h4><p>${esc(p.texto)}</p><p class="dir">${esc(p.dir)}</p></span>
+      <span class="abrir" aria-hidden="true">${flecha}</span>
+    </button>`).join('');
+}
+$('#proyectos').addEventListener('click', (e) => {
+  const b = e.target.closest('.proy'); if (!b) return;
+  const p = PROYECTOS[+b.dataset.i], l = LINEAS.find((x) => x.id === p.linea);
+  abrirDlg(`<div class="dlg" style="grid-template-columns:minmax(0,1fr)"><div class="in" style="padding-top:48px;border-top:8px solid ${l.c}">
+    <span class="chip" style="--c:${l.c};--ct:${l.ct}">${esc(l.nombre)}</span>
+    <h3 id="dlgTit">${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
+    <div class="equipo"><b>${esc(p.dir)}</b>${p.equipo.map((x) => `<span>${esc(x)}</span>`).join('')}</div></div></div>`, b);
+});
+
+/* ---------- logros ---------- */
+let filtro = pref.filtro || 'todos';
+function pintarFiltros() {
+  const items = [['todos', { nombre: 'Todos', c: '' }], ...Object.entries(CATS)];
+  $('#filtros').innerHTML = items.map(([k, v]) => {
+    const n = k === 'todos' ? LOGROS.length : LOGROS.filter((g) => g.cat === k).length;
+    return `<button type="button" data-f="${k}" aria-pressed="${k === filtro}" style="--c:${v.c}">${v.c ? '<i></i>' : ''}${v.nombre} <span class="cnt">${n}</span></button>`;
+  }).join('');
+}
+function pintarLogros() {
+  const vis = LOGROS.map((g, i) => ({ ...g, i })).filter((g) => filtro === 'todos' || g.cat === filtro);
+  $('#grilla').innerHTML = vis.map((g, k) => {
+    const c = CATS[g.cat];
+    const dest = k === 0 && vis.length > 3 ? ' dest' : '';
+    const foto = g.foto
+      ? `<img src="${g.foto}" alt="" loading="lazy" style="object-position:${g.pos || '50% 50%'}">`
+      : `<span class="patron" style="--c:${c.c}"><b>${esc(g.marca || '')}</b></span>`;
+    return `<button type="button" class="logro${dest} reveal" data-i="${g.i}" style="--c:${c.c};--ct:${c.ct}">
+      <span class="foto">${foto}<span class="tag">${c.nombre}</span></span>
+      <span class="cuerpo"><span class="fecha">${esc(g.fecha)}</span><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p><span class="mas">Ver logro ${flecha}</span></span>
+    </button>`;
+  }).join('') + `<div class="nuevo"><b>Próximo logro</b><span>Cada nuevo logro se suma acá con su foto, categoría, fecha y enlace a la noticia.</span></div>`;
+  observar();
+}
+$('#filtros').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  filtro = b.dataset.f; guardar('filtro', filtro);
+  pintarFiltros(); pintarLogros();
+});
+$('#grilla').addEventListener('click', (e) => {
+  const b = e.target.closest('.logro'); if (!b) return;
+  const g = LOGROS[+b.dataset.i], c = CATS[g.cat];
+  const ph = g.foto ? `<img src="${g.foto}" alt="${esc(g.titulo)}" style="object-position:${g.pos || '50% 50%'}">` : `<span class="patron" style="--c:${c.c}"><b>${esc(g.marca || '')}</b></span>`;
+  abrirDlg(`<div class="dlg"><div class="ph">${ph}</div><div class="in">
+    <span class="chip" style="--c:${c.c};--ct:${c.ct}">${c.nombre}</span>
+    <span class="fecha" style="font-family:var(--f-tit);font-style:italic;font-weight:600;color:var(--azul)">${esc(g.fecha)}</span>
+    <h3 id="dlgTit">${esc(g.titulo)}</h3><p>${esc(g.texto)}</p>
+    ${g.link ? `<a class="btn" href="${g.link}" target="_blank" rel="noopener" style="background:var(--azul);color:#fff;align-self:flex-start;margin-top:8px">Ver noticia ${flecha}</a>` : ''}
+  </div></div>`, b);
+});
+
+/* ---------- diálogo ---------- */
+const dlg = $('#dlg'); let volver = null;
+function abrirDlg(html, desde) {
+  volver = desde;
+  dlg.innerHTML = `<button class="x" type="button" aria-label="Cerrar">${cruz}</button>` + html;
+  dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+  dlg.showModal();
+}
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { if (volver) volver.focus(); });
+
+/* ---------- galería con visor ---------- */
+$('#galeria').innerHTML = GALERIA.map((g, i) => `<button type="button" data-lb="${i}" aria-label="Ampliar: ${esc(g.pie)}"><img src="${g.src}" alt="${esc(g.pie)}" loading="lazy"><span class="pie" aria-hidden="true">${esc(g.pie)}</span></button>`).join('');
+const lb = $('#lb'); let lbI = 0, lbDe = null;
+function pintarLb() {
+  const g = GALERIA[lbI];
+  lb.innerHTML = `<figure><img src="${g.src}" alt="${esc(g.pie)}"><figcaption>${esc(g.pie)}</figcaption>
+    <div class="nav"><button type="button" data-d="-1" aria-label="Foto anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" data-d="0" aria-label="Cerrar">${cruz}</button>
+    <button type="button" data-d="1" aria-label="Foto siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></figure>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lb]'); if (!b) return;
+  lbI = +b.dataset.lb; lbDe = b; pintarLb(); lb.showModal();
+});
+lb.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-d]');
+  if (b) { const d = +b.dataset.d; if (!d) return lb.close(); lbI = (lbI + d + GALERIA.length) % GALERIA.length; pintarLb(); lb.querySelector(`[data-d="${d}"]`).focus(); }
+  else if (e.target === lb) lb.close();
+});
+lb.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { lbI = (lbI + (e.key === 'ArrowRight' ? 1 : -1) + GALERIA.length) % GALERIA.length; pintarLb(); }
+});
+lb.addEventListener('close', () => { if (lbDe) lbDe.focus(); });
+
+/* ---------- aparición, cifras y scroll ---------- */
+let io;
+function observar() {
+  if (!('IntersectionObserver' in window) || reducir) return;
+  io = io || new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('fuera'); e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal:not(.vis), .paso:not(.vis)').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top > innerHeight) el.classList.add('fuera');
+    io.observe(el);
+  });
+}
+const cuenta = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting || reducir) return;
+  const el = e.target, n = +el.dataset.n, suf = el.dataset.suf || '', t0 = performance.now();
+  const paso = (t) => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : ''); if (k < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso); cuenta.unobserve(el);
+}), { threshold: .6 });
+document.querySelectorAll('.cifra .n').forEach((el) => cuenta.observe(el));
+
+const barras = document.querySelectorAll('.progreso i');
+const secciones = ['logros', 'lineas', 'modelo', 'equipo', 'contacto'].map((id) => document.getElementById(id));
+const links = document.querySelectorAll('nav.menu a');
+function alScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const k = max > 0 ? scrollY / max : 0;
+  barras.forEach((b, i) => { b.style.transform = `scaleX(${Math.max(0, Math.min(1, k * 5 - i))})`; });
+  let act = '';
+  secciones.forEach((s) => { if (s && s.getBoundingClientRect().top < 140) act = s.id; });
+  links.forEach((a) => a.classList.toggle('activo', a.getAttribute('href') === '#' + act));
+}
+addEventListener('scroll', alScroll, { passive: true });
+
+/* ---------- fondo de puntos del hero ---------- */
+(function puntos() {
+  const cv = $('#puntos'), cx = cv.getContext('2d'), hero = cv.parentElement;
+  let w, h, dpr, mx = -999, my = -999;
+  const tam = () => { dpr = Math.min(2, devicePixelRatio || 1); w = hero.clientWidth; h = hero.clientHeight; cv.width = w * dpr; cv.height = h * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); dibujar(); };
+  const cols = ['#3CBEDF', '#E57325', '#5DA537'];
+  function dibujar() {
+    cx.clearRect(0, 0, w, h);
+    const g = 30;
+    for (let y = g / 2; y < h; y += g) for (let x = g / 2; x < w; x += g) {
+      const d = Math.hypot(x - mx, y - my), k = Math.max(0, 1 - d / 170);
+      if (k > 0) { cx.fillStyle = cols[(Math.floor(x / g) + Math.floor(y / g)) % 3]; cx.globalAlpha = .25 + k * .75; cx.beginPath(); cx.arc(x, y, 1.4 + k * 2.4, 0, 6.283); cx.fill(); }
+      else { cx.fillStyle = '#FFFFFF'; cx.globalAlpha = .12; cx.beginPath(); cx.arc(x, y, 1.2, 0, 6.283); cx.fill(); }
+    }
+    cx.globalAlpha = 1;
+  }
+  let pend = false;
+  const mover = (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; dibujar(); }); } };
+  if (!reducir) { hero.addEventListener('pointermove', mover); hero.addEventListener('pointerleave', () => { mx = my = -999; dibujar(); }); }
+  addEventListener('resize', tam); tam();
+})();
+
+document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => { elegir(b.dataset.ir); document.getElementById('lineas').scrollIntoView({ behavior: reducir ? 'auto' : 'smooth' }); }));
+pintarFiltros(); pintarLogros(); elegir(lineaAct); alScroll(); observar();
+</script>
+
+</body>
+</html>
