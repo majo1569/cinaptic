@@ -16,12 +16,14 @@ Abrí `index.html` con doble clic en el navegador.
 ```js
 { cat: 'premios', fecha: 'Noviembre 2026', titulo: 'Título del logro',
   texto: 'Una o dos oraciones que cuenten qué pasó.',
-  foto: 'assets/mi-foto.jpg', pos: '50% 40%', link: 'https://enlace-a-la-noticia' },
+  fotos: [{ src: 'assets/mi-foto.jpg', pos: '50% 40%' }, { src: 'assets/otra.jpg' }, { src: 'assets/video.mp4' }],
+  link: 'https://enlace-a-la-noticia' },
 ```
 
 - `cat`: `premios`, `eventos`, `internacional` o `difusion`.
-- `foto`: dejala vacía (`''`) si no hay foto; en ese caso podés poner `marca: 'TEXTO'` para mostrar una palabra grande sobre el fondo de puntos.
-- `pos`: qué parte de la foto se ve cuando se recorta (horizontal y vertical).
+- `fotos`: una o más fotos (o videos .mp4 livianos). En la web se ven como historias de Instagram y la primera es la portada. Agregá `fit: 'c'` para mostrar la imagen entera (flyers o capturas). Si no hay fotos, dejá `fotos: []` y poné `marca: 'TEXTO'`.
+- `cat` también puede ser `formacion`.
+- `pos` (dentro de cada foto): qué parte se ve cuando se recorta.
 - `link`: dejalo vacío (`''`) si no hay noticia.
 
 El primer logro de la lista es el primero de las historias y de la cronología.

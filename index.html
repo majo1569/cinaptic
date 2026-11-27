@@ -333,6 +333,8 @@ dialog.story{background:transparent;box-shadow:none;max-width:none;width:fit-con
 .st{position:relative;width:min(420px,calc(100vw - 24px));height:min(86vh,calc((100vw - 24px) * 16 / 9),746px);background:var(--azul);color:#fff;overflow:hidden;user-select:none}
 .st .media{position:absolute;inset:0}
 .st .media img{width:100%;height:100%;object-fit:cover}
+.st.cont .media{background:var(--azul-hondo)}
+.st.cont .media::after{background:linear-gradient(180deg,rgba(12,47,74,.55) 0,rgba(12,47,74,0) 14%,rgba(12,47,74,0) 62%,rgba(12,47,74,.96) 88%)}
 .st .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,47,74,.55) 0,rgba(12,47,74,0) 22%,rgba(12,47,74,0) 45%,rgba(12,47,74,.96) 82%)}
 .st .barras{position:absolute;left:10px;right:10px;top:10px;z-index:3;display:flex;gap:4px}
 .st .barras i{flex:1;height:3px;background:rgba(255,255,255,.35);overflow:hidden}
@@ -706,50 +708,75 @@ const CATS = {
   premios:       { nombre: 'Premios',       c: '#E57325', ct: '#1D2A44' },
   eventos:       { nombre: 'Eventos',       c: '#3CBEDF', ct: '#1D2A44' },
   internacional: { nombre: 'Internacional', c: '#703D90', ct: '#FFFFFF' },
-  difusion:      { nombre: 'Difusión',      c: '#5DA537', ct: '#1D2A44' }
+  difusion:      { nombre: 'Difusión',      c: '#5DA537', ct: '#1D2A44' },
+  formacion:     { nombre: 'Formación',     c: '#124366', ct: '#FFFFFF' }
 };
 
+/* Cada logro puede tener varias fotos (o un video .mp4): se ven como historias de Instagram.
+   La primera foto es la portada. fit: 'c' muestra la imagen entera (para flyers o capturas). */
 const LOGROS = [
   { cat: 'premios', fecha: 'Noviembre 2026', titulo: 'Mauricio Castro, premiado en el CoNaIISI 2026',
     texto: 'Nuestro becario recibió un premio en el Track de Estudiantes del congreso, en la categoría trabajo extracátedra.',
-    foto: 'assets/premio.jpg', pos: '45% 40%', link: '' },
+    fotos: [{ src: 'assets/premio.jpg', pos: '45% 40%' }], link: '' },
   { cat: 'eventos', fecha: '12 y 13 de noviembre de 2026', titulo: 'Fuimos sede del CoNaIISI 2026',
-    texto: 'La UTN FRRe recibió el 14.º Congreso Nacional de Ingeniería Informática / Sistemas de Información, con la organización del CInApTIC.',
-    foto: 'assets/cierre.jpg', pos: '50% 45%', link: 'https://conaiisi2026.frre.utn.edu.ar/' },
-  { cat: 'eventos', fecha: 'Noviembre 2026', titulo: '13 trabajos en el CoNaIISI 2026',
+    texto: 'La UTN FRRe recibió el 14.º Congreso Nacional de Ingeniería Informática / Sistemas de Información. Investigadores y becarios del CInApTIC trabajamos en la organización: los becarios prepararon cartelería, credenciales y aulas, y fueron staff durante los dos días. Cerramos con una cena de camaradería.',
+    fotos: [{ src: 'assets/equipo-photocall.jpg', pos: '50% 40%' }, { src: 'assets/organizacion.mp4' }, { src: 'assets/credenciales.jpg' }, { src: 'assets/pasillo-ecom.jpg' }, { src: 'assets/aula-selfie.jpg' }, { src: 'assets/majo-photocall.jpg' }, { src: 'assets/cena.jpg' }, { src: 'assets/fiesta.jpg' }],
+    link: 'https://conaiisi2026.frre.utn.edu.ar/' },
+  { cat: 'eventos', fecha: 'Noviembre 2026', titulo: '13 trabajos del centro en el CoNaIISI 2026',
     texto: 'Investigadoras, investigadores y becarios presentaron ponencias, dieron talleres y moderaron sesiones.',
-    foto: 'assets/aria.jpg', pos: '50% 40%', link: '' },
-  { cat: 'eventos', fecha: '12 de noviembre de 2026', titulo: 'Keynote de apertura: Software que construye software',
-    texto: 'El Dr. Mariano Minoli abrió el congreso con una charla sobre el nuevo ciclo de desarrollo impulsado por IA.',
-    foto: 'assets/apertura.jpg', pos: '50% 70%', link: '' },
+    fotos: [{ src: 'assets/aria.jpg', pos: '50% 40%' }, { src: 'assets/miipp.jpg' }, { src: 'assets/expo.jpg' }, { src: 'assets/aria-equipo.jpg', fit: 'c' }], link: '' },
+  { cat: 'eventos', fecha: '13 de noviembre de 2026', titulo: 'CTF de ciberseguridad en el CoNaIISI',
+    texto: 'Estudiantes de Ingeniería en Sistemas de la UTN FRRe organizaron una competencia Capture The Flag dentro del congreso: 12 desafíos, 3 horas, más de 30 equipos y más de 100 participantes, con el acompañamiento del CInApTIC.',
+    fotos: [{ src: 'assets/staff-equipo.jpg', pos: '50% 45%' }], link: '' },
+  { cat: 'eventos', fecha: '12 y 13 de noviembre de 2026', titulo: 'Keynotes de apertura y de cierre',
+    texto: 'El Dr. Mariano Minoli abrió el congreso con «Software que construye software». El cierre, «Mr Scappini Way», estuvo a cargo del Dr. Sergio Gramajo, el Mg. Diego Bolatti y el Mg. Reinaldo Scappini, investigadores del centro.',
+    fotos: [{ src: 'assets/minoli-apertura.jpg', pos: '50% 60%' }, { src: 'assets/apertura.jpg' }, { src: 'assets/scappini-itu.jpg' }, { src: 'assets/bolatti-itu.jpg' }, { src: 'assets/cierre.jpg' }], link: '' },
+  { cat: 'premios', fecha: '16 y 17 de octubre de 2026', titulo: '1.er puesto nacional en el Rally Latinoamericano de Innovación',
+    texto: 'El equipo KUBO I+D (UTN FRRe / INTECNOR), liderado por Yoel Marain, ganó la categoría Innovación en Argentina. Lo integraron Joaquín Bianciotto, Valentino Honnorat, Martín López Soto, Matías Rodríguez Scornik, Jaider Camilo Aguirre Arteaga, Máximo Agustín Ferrazzano, Solana Livio, María Paz Moray y Alejo Iván Rojas.',
+    fotos: [{ src: 'assets/rally-ganadores.jpg', fit: 'c' }, { src: 'assets/rally-hacklab.jpg', fit: 'c' }], link: 'https://www.rallydeinnovacion.org' },
+  { cat: 'difusion', fecha: 'Octubre 2026', titulo: 'Ada Lovelace Day 2026',
+    texto: 'Junto a la UTN FRRe y el ICCTI llevamos adelante una nueva edición de la Jornada Latinoamericana de Talleres STEM, para acercar a niñas de 10 a 12 años a la ciencia y la tecnología.',
+    fotos: [{ src: 'assets/ada-jornada.jpg', fit: 'c' }, { src: 'assets/ada-day.jpg', fit: 'c' }, { src: 'assets/ada-utn.jpg', pos: '40% 40%' }],
+    link: 'https://larevistadelchaco.com.ar/contenido/8106/ada-lovelace-day-utn-invita-a-ninas-y-adolescentes-a-una-actividad-para-desperta' },
+  { cat: 'formacion', fecha: '21 al 25 de septiembre de 2026', titulo: 'Becada en la 1.ª Escuela de Computación Cuántica',
+    texto: 'La Ing. María José Ojeda fue becada para la 1.ª Escuela en Computación Cuántica para Informáticos, organizada en Bariloche por la UNRN y la UNAHUR en el marco de la Iniciativa Cuántica. Hubo clases de profesores de renombre como el Dr. Juan Pablo Paz, prácticas con hardware cuántico y con SpinQ, una computadora cuántica de escritorio, y visitas guiadas a INVAP y al Instituto Balseiro.',
+    fotos: [{ src: 'assets/cuantica-unrn.jpg', pos: '60% 40%' }, { src: 'assets/cuantica-collage.jpg', fit: 'c' }, { src: 'assets/unrn-cuantica-charla.jpg' }, { src: 'assets/unrn-cuantica-equipo.jpg' }, { src: 'assets/invap-grupo.jpg' }, { src: 'assets/majo-eisa.jpg' }, { src: 'assets/invap-satelite-a.jpg' }, { src: 'assets/cuantica-charlas.jpg', fit: 'c' }], link: '' },
+  { cat: 'eventos', fecha: '30 de agosto de 2026', titulo: 'Torneo Argentino de Programación, sede Resistencia',
+    texto: 'Durante cinco horas, 63 estudiantes de Chaco, Corrientes y Formosa resolvieron problemas de programación, algoritmia y matemática en la UTN FRRe. Los equipos de la región clasificaron para la instancia regional de noviembre en Santa Fe.',
+    fotos: [{ src: 'assets/tap-sala.jpg' }, { src: 'assets/tap-comienzo.jpg', fit: 'c' }, { src: 'assets/tap-globos.jpg', fit: 'c' }], link: '' },
+  { cat: 'difusion', fecha: 'Agosto 2026', titulo: '«¿Y si enseñar fuera diferente?» en la Feria del Libro UNNE',
+    texto: 'La Dra. Verónica Bollati y la Dra. Valeria Sandobal Verón presentaron Agile Driven Education (ADE), el framework que el equipo desarrolla para mejorar la enseñanza.',
+    fotos: [{ src: 'assets/ade-feria.jpg', fit: 'c' }, { src: 'assets/ade-equipo.jpg', fit: 'c' }], link: '' },
+  { cat: 'difusion', fecha: 'Julio 2026', titulo: 'El CInApTIC en la Bienal del Chaco',
+    texto: 'Investigadores y becarios acompañaron el stand de la UTN FRRe para contar a la comunidad qué investiga el centro.',
+    fotos: [{ src: 'assets/bienal-equipo.jpg', fit: 'c' }, { src: 'assets/bienal-stand.jpg', fit: 'c' }], link: '' },
+  { cat: 'premios', fecha: '29 de mayo de 2026', titulo: 'Verónica Bollati, Premio Científica Trayectoria Consolidada 2026',
+    texto: 'La Legislatura del Chaco distinguió a la directora del CInApTIC por su trayectoria científica.',
+    fotos: [{ src: 'assets/bollati-premio.jpg', pos: '50% 35%' }, { src: 'assets/bollati-acuna.jpg' }],
+    link: 'https://www.frre.utn.edu.ar/noticias/dos-investigadoras-de-utn-frre-fueron-distinguidas/' },
   { cat: 'internacional', fecha: '2026', titulo: 'Un estándar internacional de la UIT',
-    texto: 'Una investigación de la línea de Comunicaciones y Ciberseguridad fue aceptada como estándar: Intelligent Anomaly Detection System for Internet of Things.',
-    foto: '', marca: 'UIT', link: 'https://infoqom.com.ar/una-investigacion-de-utn-resistencia-dara-origen-a-un-estandar-mundial-para-proteger-dispositivos-conectados-a-internet/' },
+    texto: 'Una investigación de la línea de Comunicaciones fue aceptada como estándar: Intelligent Anomaly Detection System for Internet of Things.',
+    fotos: [], marca: 'UIT', link: 'https://infoqom.com.ar/una-investigacion-de-utn-resistencia-dara-origen-a-un-estandar-mundial-para-proteger-dispositivos-conectados-a-internet/' },
   { cat: 'premios', fecha: '2026', titulo: '2.º puesto en la final internacional de Huawei ICT',
     texto: 'Tres becarios del centro, con el equipo MateCH, viajaron a China para la final del concurso de innovación de Huawei.',
-    foto: 'assets/huawei.jpg', pos: '50% 30%', link: 'https://www.novachaco.com/nota.asp?t=La-Legislatura-reconocio-a-estudiantes-que-alcanzaron-el-podio-en-la-Huawei-ICT-Competition&id=367003&id_tiponota=22' },
-  { cat: 'premios', fecha: '2026', titulo: 'Distinción a la Dra. Verónica Bollati',
-    texto: 'El Poder Legislativo del Chaco distinguió a la directora del CInApTIC como mujer científica con trayectoria.',
-    foto: 'assets/bollati-acuna.jpg', pos: '50% 30%', link: 'https://www.frre.utn.edu.ar/noticias/dos-investigadoras-de-utn-frre-fueron-distinguidas/' },
+    fotos: [{ src: 'assets/huawei.jpg', pos: '50% 30%' }], link: 'https://www.novachaco.com/nota.asp?t=La-Legislatura-reconocio-a-estudiantes-que-alcanzaron-el-podio-en-la-Huawei-ICT-Competition&id=367003&id_tiponota=22' },
   { cat: 'premios', fecha: '2026', titulo: 'Becarios premiados en el 4.º Simposio Latinoamericano',
     texto: 'La UTN FRRe fue sede del Simposio de Educación, Tecnología y Ciencia. Becarios del centro presentaron pósters y dos obtuvieron premios.',
-    foto: 'assets/posters-simposio.jpg', pos: '50% 40%', link: 'https://www.frre.utn.edu.ar/noticias/simposio-latinoamericano-openday/' },
+    fotos: [{ src: 'assets/posters-simposio.jpg', pos: '50% 40%' }], link: 'https://www.frre.utn.edu.ar/noticias/simposio-latinoamericano-openday/' },
   { cat: 'internacional', fecha: '2026', titulo: 'Movilidad con Francia: programa ARFITEC',
     texto: 'Denise Pujalte cursó un semestre en Francia y la Ing. María José Ojeda hizo una estancia de investigación premiada como Second Best Paper en un congreso internacional.',
-    foto: '', marca: 'ARFITEC', link: 'https://www.frre.utn.edu.ar/noticias/utn-frre-presente-en-encuentro-internacional-para/' },
+    fotos: [], marca: 'ARFITEC', link: 'https://www.frre.utn.edu.ar/noticias/utn-frre-presente-en-encuentro-internacional-para/' },
   { cat: 'internacional', fecha: '2026', titulo: 'Doble titulación con España',
     texto: 'El Ing. Germán Gaona, doctorando del centro, cursa una doble titulación con una universidad española e hizo una estancia allá.',
-    foto: '', marca: 'ES', link: '' },
+    fotos: [], marca: 'ES', link: '' },
   { cat: 'difusion', fecha: 'Cada semana', titulo: 'Investigando ANDO, en Radio Universidad UTN',
     texto: 'Programa de radio y podcast en Spotify, iniciativa de la dirección del centro para difundir la ciencia y la tecnología.',
-    foto: 'assets/investigando-ando.jpg', pos: '50% 35%', link: 'https://open.spotify.com/show/6vdz9wDRhoB28Wr8jIQ7MU' },
-  { cat: 'difusion', fecha: '2026', titulo: 'Ada Lovelace, sede Resistencia',
-    texto: 'Coordinamos este evento para niñas y adolescentes, con actividades lúdicas que las acercan a las disciplinas STEM.',
-    foto: '', marca: 'STEM', link: 'https://larevistadelchaco.com.ar/contenido/8106/ada-lovelace-day-utn-invita-a-ninas-y-adolescentes-a-una-actividad-para-desperta' },
-  { cat: 'eventos', fecha: '2026', titulo: 'Jornadas de Calidad y Agilidad de Software',
-    texto: 'Evento regional co-organizado por el centro sobre calidad y agilidad en el desarrollo de software.',
-    foto: '', marca: 'QA', link: '' }
+    fotos: [{ src: 'assets/investigando-ando.jpg', pos: '50% 35%' }], link: 'https://open.spotify.com/show/6vdz9wDRhoB28Wr8jIQ7MU' },
+  { cat: 'eventos', fecha: 'Noviembre 2025', titulo: 'Requerimientos ágiles en el CoNaIISI 2025',
+    texto: 'En la UTN Córdoba presentamos «Marco de trabajo para mejorar la calidad de requerimientos ágiles: una primera aproximación», de Gabriela Tomaselli, Noelia Pinto, Denise Martínez, Jerónimo Zapata, Ariano Miranda y Martín López Soto.',
+    fotos: [{ src: 'assets/cba-requerimientos.jpg', fit: 'c' }], link: '' }
 ];
+LOGROS.forEach((g) => { const f = g.fotos.find((x) => !/\.mp4$/.test(x.src)); g.foto = f ? f.src : ''; g.pos = f && f.pos; });
 
 const LINEAS = [
   { id: 'is', nombre: 'Ingeniería de Software', c: '#E57325', ct: '#1D2A44',
@@ -1070,35 +1097,43 @@ $('#logros').addEventListener('click', (e) => {
   </div></div>`, b);
 });
 /* ---------- historias ---------- */
-const story = $('#story'); let stI = 0, stLista = [], stT0 = 0, stPausa = 0, stRaf = 0, stDe = null; const DUR = 6500;
-function abrirStory(k, desde) { stLista = visibles(); stI = k; stDe = desde; story.showModal(); pintarStory(); }
+const story = $('#story'); let stI = 0, stJ = 0, stLista = [], stT0 = 0, stPausa = 0, stRaf = 0, stDe = null, stDur = 5500;
+function abrirStory(k, desde) { stLista = visibles(); stI = k; stJ = 0; stDe = desde; story.showModal(); pintarStory(); }
+function slidesDe(g) { return g.fotos.length ? g.fotos : [{ src: '' }]; }
 function pintarStory() {
-  const g = stLista[stI], c = CATS[g.cat];
-  story.innerHTML = `<div class="st">
-    <div class="barras">${stLista.map((_, k) => `<i><b style="width:${k < stI ? 100 : 0}%"></b></i>`).join('')}</div>
+  const g = stLista[stI], c = CATS[g.cat], sl = slidesDe(g), f = sl[stJ];
+  let media;
+  if (/\.mp4$/.test(f.src)) media = `<video src="${f.src}" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover"></video>`;
+  else if (f.src) media = `<img src="${f.src}" alt="" style="width:100%;height:100%;object-fit:${f.fit === 'c' ? 'contain' : 'cover'};object-position:${f.pos || '50% 50%'}">`;
+  else media = `<span class="patron" style="--c:${c.c}"><b>${esc(g.marca || '')}</b></span>`;
+  story.innerHTML = `<div class="st${f.fit === 'c' ? ' cont' : ''}">
+    <div class="barras">${sl.map((_, k) => `<i><b style="width:${k < stJ ? 100 : 0}%"></b></i>`).join('')}</div>
     <div class="sup"><span class="cmar"><img src="assets/cinaptic-simple.png" alt="">cinaptic.frre · <span style="font-weight:500;opacity:.85">${esc(g.fecha)}</span></span>
       <button type="button" data-st="x" aria-label="Cerrar historias">${cruz}</button></div>
-    <div class="media">${fotoDe(g)}</div>
-    <button type="button" class="zona ant" data-st="-1" aria-label="Logro anterior"></button>
-    <button type="button" class="zona sig" data-st="1" aria-label="Logro siguiente"></button>
-    <div class="txt"><span class="chip" style="--c:${c.c};--ct:${c.ct}">${c.nombre}</span><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p>
+    <div class="media">${media}</div>
+    <button type="button" class="zona ant" data-st="-1" aria-label="Anterior"></button>
+    <button type="button" class="zona sig" data-st="1" aria-label="Siguiente"></button>
+    <div class="txt"><span class="chip" style="--c:${c.c};--ct:${c.ct}">${c.nombre}</span><h3>${esc(g.titulo)}</h3>${stJ === 0 ? `<p>${esc(g.texto)}</p>` : ''}
       ${g.link ? `<a href="${g.link}" target="_blank" rel="noopener">Ver noticia ${flecha}</a>` : ''}</div></div>`;
+  stDur = 5500;
+  const v = story.querySelector('video');
+  if (v) v.addEventListener('loadedmetadata', () => { stDur = Math.min(20000, v.duration * 1000 || 5500); });
   stT0 = performance.now(); stPausa = 0; cancelAnimationFrame(stRaf);
   if (!reducir) stRaf = requestAnimationFrame(tickStory);
 }
 function tickStory(t) {
   if (!story.open) return;
   if (stPausa) { stT0 += t - stPausa; stPausa = t; stRaf = requestAnimationFrame(tickStory); return; }
-  const k = Math.min(1, (t - stT0) / DUR), bar = story.querySelectorAll('.barras b')[stI];
+  const k = Math.min(1, (t - stT0) / stDur), bar = story.querySelectorAll('.barras b')[stJ];
   if (bar) bar.style.width = (k * 100) + '%';
   if (k >= 1) return pasoStory(1);
   stRaf = requestAnimationFrame(tickStory);
 }
 function pasoStory(d) {
-  const n = stI + d;
-  if (n < 0) { stI = 0; return pintarStory(); }
-  if (n >= stLista.length) return story.close();
-  stI = n; pintarStory();
+  const n = slidesDe(stLista[stI]).length;
+  if (d > 0) { if (stJ + 1 < n) stJ++; else if (stI + 1 < stLista.length) { stI++; stJ = 0; } else return story.close(); }
+  else { if (stJ > 0) stJ--; else if (stI > 0) { stI--; stJ = slidesDe(stLista[stI]).length - 1; } else stJ = 0; }
+  pintarStory();
 }
 story.addEventListener('click', (e) => {
   const b = e.target.closest('[data-st]');
